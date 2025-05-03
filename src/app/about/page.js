@@ -143,10 +143,14 @@ const teamData = {
     { name: 'KOMGUEM ISIS HELCIAS', role: 'Chef Relations Extérieures', image: '/Isis.jpg' },
   ],
   extendedCommittee: [
-    { name: 'TSAFACK FOTSO SAVIO', role: 'Adjoint des Projets', image: '/TsafackFotso.jpeg' },
+    { name: 'SOUNTSA DJIELE PIO', role: 'Co-Adjoint des Projets', image: '/SountsaPio.jpg' },
+    { name: 'TSAFACK FOTSO SAVIO', role: 'Co-Adjoint des Projets', image: '/TsafackFotso.jpeg' },
     { name: 'ELA FRÉDÉRIC THÉOPHILE', role: 'Adjoint Communication', image: '/ElaFoeTheophile.jpeg' },
     { name: 'DANWE MANUELLA', role: 'Adjointe Relations Extérieures', image: '/ManuellaDanwe.jpeg' },
     { name: 'TSAMO FLORETTE MIROSLAVA', role: 'SG Cellule Projet', image: '/TsamoFlorette.jpeg' },
+    { name: 'TOMO ANGELA', role: 'Secrétaire Adjoint', image: '/TomoAngela.jpg' },
+    { name: 'WOKMENI RAISSA', role: ' Adjoint Financière', image: '/TomoAngela.jpg' },
+
     // Espace pour ajouter d'autres membres selon la liste complète
   ]
 };
