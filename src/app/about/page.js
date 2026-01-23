@@ -19,13 +19,13 @@ import {
   useTheme,
   useMediaQuery
 } from '@mui/material';
-import { 
-  Code, 
-  Groups, 
-  Lightbulb, 
-  School, 
-  Timeline, 
-  Insights, 
+import {
+  Code,
+  Groups,
+  Lightbulb,
+  School,
+  Timeline,
+  Insights,
   ArrowForward,
   CheckCircle
 } from '@mui/icons-material';
@@ -39,8 +39,8 @@ const MotionCard = motion(Card);
 // Animation pour les sections
 const sectionVariants = {
   hidden: { opacity: 0, y: 50 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: { duration: 0.6, ease: 'easeOut' }
   }
@@ -59,8 +59,8 @@ const teamVariants = {
 
 const memberVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: { duration: 0.4, ease: 'easeOut' }
   }
@@ -131,33 +131,61 @@ const achievements = [
 ];
 
 // Données sur l'équipe (séparation en bureau exécutif et bureau élargi comme demandé)
-const teamData = {
-  executiveCommittee: [
-    { name: 'NOMO GABRIEL', role: 'Président', image: '/NomoGabriel.jpeg' },
-    { name: 'NZIKO TALLA FÉLIX', role: 'Vice-président', image: '/NzikoTalla.jpeg' },
-    { name: 'ABADA GEORGES', role: 'Secrétaire Général', image: '/GeorgeAbada.jpeg' },
-    { name: 'MBASSI LOIC', role: 'Co-Chef Cellule Projet', image: '/LoicMbassi.jpeg' },
-    { name: 'KOUASSI DE YOBO', role: 'Co-Chef Cellule Projet', image: '/KouassiBryan.jpeg' },
-    { name: 'NGOUPAYE DJIO THIERRY', role: 'Chef Cellule Financière', image: '/NgoupayeThierry.jpeg' },
-    { name: 'MAFFO NATACHA', role: 'Chef Cellule Communication', image: '/NatachaMaffo.jpeg' },
-    { name: 'KOMGUEM ISIS HELCIAS', role: 'Chef Relations Extérieures', image: '/Isis.jpg' },
-  ],
-  extendedCommittee: [
-    { name: 'SOUNTSA DJIELE PIO', role: 'Co-Adjoint des Projets', image: '/SountsaPio.jpg' },
-    { name: 'TSAFACK FOTSO SAVIO', role: 'Co-Adjoint des Projets', image: '/TsafackFotso.jpeg' },
-    { name: 'ELA FRÉDÉRIC THÉOPHILE', role: 'Adjoint Communication', image: '/ElaFoeTheophile.jpeg' },
-    { name: 'DANWE MANUELLA', role: 'Adjointe Relations Extérieures', image: '/ManuellaDanwe.jpeg' },
-    { name: 'TSAMO FLORETTE MIROSLAVA', role: 'SG Cellule Projet', image: '/TsamoFlorette.jpeg' },
-    { name: 'TOMO ANGELA', role: 'Secrétaire Adjoint', image: '/TomoAngela.jpg' },
-    { name: 'WOKMENI RAISSA', role: ' Adjoint Financière', image: '/TomoAngela.jpg' },
-
-    // Espace pour ajouter d'autres membres selon la liste complète
-  ]
+const bureaus = {
+  bureau12: {
+    title: "12ème Bureau Exécutif (Nouveau)",
+    executiveCommittee: [
+      { name: 'JEAN DUPONT', role: 'Président', image: '/next_org/RB.jpg' },
+      { name: 'ALICE MARTIN', role: 'Vice-présidente', image: '/next_org/Dr-hello-world.jpg' },
+      { name: 'ALAIN PATRICK', role: 'Secrétaire Général', image: '/next_org/SG.jpg' },
+      { name: 'LUC RICHARD', role: 'Chef Cellule Projet', image: '/next_org/CP-chef.jpg' },
+      { name: 'PAUL LAMBERT', role: 'Chef Cellule Communication', image: '/next_org/CC-chef.jpg' },
+      { name: 'SOPHIE MARTIN', role: 'Chef Cellule Formation', image: '/next_org/CF-chef.jpg' },
+      { name: 'FRANCK OLIVIER', role: 'Chef Relations Extérieures', image: '/next_org/CRE-chef.jpg' },
+      { name: 'MARC ANTOINE', role: 'Chef Cellule Logistique', image: '/next_org/CL-chef.jpg' },
+    ],
+    extendedCommittee: [
+      { name: 'MICHEL LEGRAND', role: 'SG Adjoint 1', image: '/next_org/SG-adjoint1.jpg' },
+      { name: 'JULIE VERNE', role: 'SG Adjoint 2', image: '/next_org/SG-adjoint2.jpg' },
+      { name: 'PIERRE DUBOIS', role: 'Adjoint Projet', image: '/next_org/CP-adjoint.jpg' },
+      { name: 'MARIE CLAIRE', role: 'Adjoint Communication', image: '/next_org/CC-adjoint1.jpg' },
+      { name: 'THOMAS BERNARD', role: 'Adjoint Formation', image: '/next_org/CF-adjoint.jpg' },
+      { name: 'EMMA DURAND', role: 'Conseiller Spécial', image: '/next_org/CSP.jpg' },
+      { name: 'LUCIE MOREAU', role: 'Adjoint Logistique', image: '/next_org/CL-adjoint.jpg' },
+      { name: 'KEVIN ROUX', role: 'Adjoint Rel. Extérieures', image: '/next_org/CRE-adjoint1.jpg' },
+      { name: 'ELODIE PETIT', role: 'Trésorerie Adjoint 1', image: '/next_org/Tresorie-adjoint1.jpg' },
+    ]
+  },
+  bureau11: {
+    title: "11ème Bureau Exécutif (Ancien)",
+    executiveCommittee: [
+      { name: 'NOMO GABRIEL', role: 'Président', image: '/NomoGabriel.jpeg' },
+      { name: 'NZIKO TALLA FÉLIX', role: 'Vice-président', image: '/NzikoTalla.jpeg' },
+      { name: 'ABADA GEORGES', role: 'Secrétaire Général', image: '/GeorgeAbada.jpeg' },
+      { name: 'MBASSI LOIC', role: 'Co-Chef Cellule Projet', image: '/LoicMbassi.jpeg' },
+      { name: 'KOUASSI DE YOBO', role: 'Co-Chef Cellule Projet', image: '/KouassiBryan.jpeg' },
+      { name: 'NGOUPAYE DJIO THIERRY', role: 'Chef Cellule Financière', image: '/NgoupayeThierry.jpeg' },
+      { name: 'MAFFO NATACHA', role: 'Chef Cellule Communication', image: '/NatachaMaffo.jpeg' },
+      { name: 'KOMGUEM ISIS HELCIAS', role: 'Chef Relations Extérieures', image: '/Isis.jpg' },
+    ],
+    extendedCommittee: [
+      { name: 'SOUNTSA DJIELE PIO', role: 'Co-Adjoint des Projets', image: '/SountsaPio.jpg' },
+      { name: 'TSAFACK FOTSO SAVIO', role: 'Co-Adjoint des Projets', image: '/TsafackFotso.jpeg' },
+      { name: 'ELA FRÉDÉRIC THÉOPHILE', role: 'Adjoint Communication', image: '/ElaFoeTheophile.jpeg' },
+      { name: 'DANWE MANUELLA', role: 'Adjointe Relations Extérieures', image: '/ManuellaDanwe.jpeg' },
+      { name: 'TSAMO FLORETTE MIROSLAVA', role: 'SG Cellule Projet', image: '/TsamoFlorette.jpeg' },
+      { name: 'TOMO ANGELA', role: 'Secrétaire Adjoint', image: '/TomoAngela.jpg' },
+      { name: 'WOKMENI RAISSA', role: ' Adjoint Financière', image: '/TomoAngela.jpg' },
+    ]
+  }
 };
 
 export default function AboutPage() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const [activeBureau, setActiveBureau] = React.useState('bureau12');
+
+  const currentTeamData = bureaus[activeBureau];
 
   // Animation au défilement
   useEffect(() => {
@@ -176,7 +204,7 @@ export default function AboutPage() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    
+
     document.querySelectorAll('.scroll-trigger').forEach(el => {
       observer.observe(el);
     });
@@ -216,7 +244,7 @@ export default function AboutPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Box
           sx={{
             position: 'absolute',
@@ -260,7 +288,7 @@ export default function AboutPage() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Découvrez notre histoire, notre mission et les personnes qui font du Club GI 
+                  Découvrez notre histoire, notre mission et les personnes qui font du Club GI
                   un espace d'innovation et d'excellence en informatique.
                 </Typography>
               </MotionBox>
@@ -298,22 +326,22 @@ export default function AboutPage() {
               >
                 Plus d'une décennie d'innovation
               </Typography>
-              <Typography 
-                variant="body1" 
-                sx={{ 
-                  mb: 3, 
+              <Typography
+                variant="body1"
+                sx={{
+                  mb: 3,
                   color: 'text.secondary',
                   whiteSpace: 'pre-line',
-                  lineHeight: 1.8 
+                  lineHeight: 1.8
                 }}
               >
                 {clubHistory.story}
               </Typography>
-              
-              <Box 
-                sx={{ 
-                  display: 'flex', 
-                  gap: 4, 
+
+              <Box
+                sx={{
+                  display: 'flex',
+                  gap: 4,
                   flexWrap: 'wrap',
                   mt: 4
                 }}
@@ -326,7 +354,7 @@ export default function AboutPage() {
                     années d'existence
                   </Typography>
                 </Box>
-                
+
                 <Box>
                   <Typography variant="h3" color="primary" sx={{ fontWeight: 700, mb: 1 }}>
                     {clubHistory.currentBureau}
@@ -335,7 +363,7 @@ export default function AboutPage() {
                     bureau exécutif
                   </Typography>
                 </Box>
-                
+
                 <Box>
                   <Typography variant="h3" color="primary" sx={{ fontWeight: 700, mb: 1 }}>
                     200+
@@ -346,7 +374,7 @@ export default function AboutPage() {
                 </Box>
               </Box>
             </Grid>
-            
+
             <Grid item xs={12} md={6}>
               <Box
                 sx={{
@@ -422,7 +450,7 @@ export default function AboutPage() {
               Quelques-unes de nos réussites marquantes au fil des années.
             </Typography>
           </Box>
-          
+
           <Box
             sx={{
               display: 'flex',
@@ -445,12 +473,12 @@ export default function AboutPage() {
                 zIndex: 0,
               }}
             />
-            
+
             <Grid container spacing={4}>
               {achievements.map((item, index) => (
-                <Grid 
-                  item 
-                  xs={12} 
+                <Grid
+                  item
+                  xs={12}
                   key={index}
                   sx={{
                     position: 'relative'
@@ -478,7 +506,7 @@ export default function AboutPage() {
                         zIndex: 1,
                       }}
                     />
-                    
+
                     {/* Date */}
                     <Box
                       sx={{
@@ -498,7 +526,7 @@ export default function AboutPage() {
                       <Typography
                         variant="h4"
                         color="primary"
-                        sx={{ 
+                        sx={{
                           fontWeight: 700,
                           mt: { xs: 0, md: 1 }
                         }}
@@ -506,7 +534,7 @@ export default function AboutPage() {
                         {item.year}
                       </Typography>
                     </Box>
-                    
+
                     {/* Contenu */}
                     <Box
                       sx={{
@@ -579,29 +607,29 @@ export default function AboutPage() {
               <Typography variant="body1" paragraph sx={{ color: 'text.secondary', mb: 4, lineHeight: 1.8 }}>
                 {missionValues.mission}
               </Typography>
-              
+
               <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
                 Nos Objectifs
               </Typography>
-              
+
               <List>
                 {missionValues.objectives.map((objective, index) => (
                   <ListItem key={index} sx={{ px: 0, py: 1 }}>
                     <ListItemIcon sx={{ minWidth: 36 }}>
                       <CheckCircle color="primary" />
                     </ListItemIcon>
-                    <ListItemText 
-                      primary={objective} 
-                      primaryTypographyProps={{ 
-                        variant: 'body2', 
-                        color: 'text.secondary' 
-                      }} 
+                    <ListItemText
+                      primary={objective}
+                      primaryTypographyProps={{
+                        variant: 'body2',
+                        color: 'text.secondary'
+                      }}
                     />
                   </ListItem>
                 ))}
               </List>
             </Grid>
-            
+
             <Grid item xs={12} md={7}>
               <Typography variant="h5" sx={{ fontWeight: 600, mb: 3, textAlign: { xs: 'left', md: 'center' } }}>
                 Nos Valeurs
@@ -609,8 +637,8 @@ export default function AboutPage() {
               <Grid container spacing={3}>
                 {missionValues.values.map((value, index) => (
                   <Grid item xs={12} md={4} key={index}>
-                    <Card 
-                      sx={{ 
+                    <Card
+                      sx={{
                         height: '100%',
                         transition: 'transform 0.3s, box-shadow 0.3s',
                         '&:hover': {
@@ -676,9 +704,26 @@ export default function AboutPage() {
                 mb: 4
               }}
             >
-              Découvrez les membres du bureau exécutif et élargi qui font vivre le Club GI 
+              Découvrez les membres du bureau exécutif et élargi qui font vivre le Club GI
               au quotidien.
             </Typography>
+
+            <Box sx={{ display: 'flex', justifyContent: 'center', mb: 6, gap: 2 }}>
+              <Button
+                variant={activeBureau === 'bureau12' ? 'contained' : 'outlined'}
+                onClick={() => setActiveBureau('bureau12')}
+                sx={{ borderRadius: 8, px: 4 }}
+              >
+                12ème Bureau (Nouveau)
+              </Button>
+              <Button
+                variant={activeBureau === 'bureau11' ? 'contained' : 'outlined'}
+                onClick={() => setActiveBureau('bureau11')}
+                sx={{ borderRadius: 8, px: 4 }}
+              >
+                11ème Bureau (Ancien)
+              </Button>
+            </Box>
           </Box>
 
           {/* Bureau Exécutif */}
@@ -703,7 +748,7 @@ export default function AboutPage() {
               }
             }}
           >
-            Bureau Exécutif
+            {currentTeamData.title}
           </Typography>
 
           <Box
@@ -715,7 +760,7 @@ export default function AboutPage() {
             sx={{ mb: 8 }}
           >
             <Grid container spacing={4} justifyContent="center">
-              {teamData.executiveCommittee.map((member, index) => (
+              {currentTeamData.executiveCommittee.map((member, index) => (
                 <Grid item xs={12} sm={6} md={3} key={index}>
                   <MotionCard
                     variants={memberVariants}
@@ -799,7 +844,7 @@ export default function AboutPage() {
             viewport={{ once: true, margin: "-100px" }}
           >
             <Grid container spacing={3}>
-              {teamData.extendedCommittee.map((member, index) => (
+              {currentTeamData.extendedCommittee.map((member, index) => (
                 <Grid item xs={6} sm={4} md={3} key={index}>
                   <MotionCard
                     variants={memberVariants}
@@ -848,12 +893,12 @@ export default function AboutPage() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        sx={{ 
-          py: { xs: 8, md: 10 }, 
+        sx={{
+          py: { xs: 8, md: 10 },
           bgcolor: 'primary.main',
           color: 'white',
           position: 'relative',
-          overflow: 'hidden' 
+          overflow: 'hidden'
         }}
       >
         {/* Cercles décoratifs */}
@@ -869,7 +914,7 @@ export default function AboutPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Box
           sx={{
             position: 'absolute',
@@ -882,7 +927,7 @@ export default function AboutPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <Typography variant="h3" component="h2" sx={{ fontWeight: 700, mb: 3 }}>
             Rejoignez le Club GI
