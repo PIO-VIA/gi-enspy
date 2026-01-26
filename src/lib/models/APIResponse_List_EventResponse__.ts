@@ -1,0 +1,11 @@
+/* generated using openapi-typescript-codegen -- do not edit */
+/* istanbul ignore file */
+/* tslint:disable */
+/* eslint-disable */
+import type { EventResponse } from './EventResponse';
+export type APIResponse_List_EventResponse__ = {
+    code: number;
+    message: string;
+    data?: (Array<EventResponse> | null);
+};
+
