@@ -112,6 +112,11 @@ const missionValues = {
 // Données sur les réalisations
 const achievements = [
   {
+    year: "2024",
+    title: "Concours de Projet de la journée industrielle",
+    description: "Premier prix et second prix lors de la compétition nationale d'innovation."
+  },
+  {
     year: "2023",
     title: "Champion national Huawei ICT Competition",
     description: "Premier prix dans la catégorie Network lors de la compétition nationale."
@@ -718,7 +723,7 @@ export default function AboutPage() {
                   >
                     <Box
                       sx={{
-                        height: 240,
+                        height: 300,
                         overflow: 'hidden',
                         position: 'relative',
                       }}

@@ -17,7 +17,9 @@ import {
   useMediaQuery,
   useScrollTrigger,
   Fade,
-  Link as MuiLink
+  Link as MuiLink,
+  alpha,
+  Typography
 } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import {
@@ -26,10 +28,12 @@ import {
   ExpandMore as ExpandMoreIcon,
   ExpandLess as ExpandLessIcon,
   Brightness4 as DarkModeIcon,
-  Brightness7 as LightModeIcon
+  Brightness7 as LightModeIcon,
+  KeyboardArrowRight as ArrowIcon
 } from '@mui/icons-material';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
 
 // Structure de navigation améliorée avec sous-menus
 const navItems = [
@@ -83,7 +87,7 @@ export default function Header({ toggleDarkMode, mode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const [hoveredItem, setHoveredItem] = useState(null);
-  
+
   // Animation du header au scroll
   const trigger = useScrollTrigger({
     disableHysteresis: true,
@@ -108,9 +112,9 @@ export default function Header({ toggleDarkMode, mode }) {
 
   return (
     <>
-      <AppBar 
-        position="fixed" 
-        color="inherit" 
+      <AppBar
+        position="fixed"
+        color="inherit"
         sx={{
           bgcolor: trigger ? (mode === 'dark' ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.95)') : 'transparent',
           backdropFilter: trigger ? 'blur(10px)' : 'none',
@@ -123,29 +127,29 @@ export default function Header({ toggleDarkMode, mode }) {
           <Toolbar disableGutters sx={{ height: trigger ? 70 : 90, transition: 'height 0.3s ease' }}>
             {/* Logo */}
             <Link href="/" passHref>
-              <Box 
-                component="a" 
-                sx={{ 
-                  display: 'flex', 
+              <Box
+                component="a"
+                sx={{
+                  display: 'flex',
                   alignItems: 'center',
                   mr: 4,
                   textDecoration: 'none'
                 }}
               >
-                <Box 
+                <Box
                   component="img"
                   src="/logo.png"
                   alt="Club GI Logo"
-                  sx={{ 
-                    height: trigger ? 40 : 50, 
+                  sx={{
+                    height: trigger ? 40 : 50,
                     transition: 'height 0.3s ease',
                     mr: 1
                   }}
                 />
-                <Box 
-                  sx={{ 
+                <Box
+                  sx={{
                     typography: 'h6',
-                    fontWeight: 700, 
+                    fontWeight: 700,
                     color: 'text.primary',
                     display: { xs: 'none', md: 'block' },
                     fontSize: trigger ? '1.1rem' : '1.25rem',
@@ -160,7 +164,7 @@ export default function Header({ toggleDarkMode, mode }) {
             {/* Navigation Desktop */}
             <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' }, justifyContent: 'center', gap: '0.5rem' }}>
               {navItems.map((item, index) => (
-                <Box 
+                <Box
                   key={item.title}
                   onMouseEnter={() => setHoveredItem(index)}
                   onMouseLeave={() => setHoveredItem(null)}
@@ -196,59 +200,92 @@ export default function Header({ toggleDarkMode, mode }) {
                       {item.title}
                     </Button>
                   </Link>
-                  
-                  {/* Sous-menu desktop */}
-                  {item.submenu && (
-                    <Fade in={hoveredItem === index}>
-                      <Box
-                        sx={{
+
+                  {/* Sous-menu desktop amélioré */}
+                  <AnimatePresence>
+                    {item.submenu && hoveredItem === index && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        style={{
                           position: 'absolute',
                           top: '100%',
-                          left: 0,
+                          left: '50%',
+                          transform: 'translateX(-50%)',
                           zIndex: 1000,
-                          mt: 0.5,
-                          py: 1,
-                          borderRadius: 1,
-                          boxShadow: '0 8px 16px rgba(0, 0, 0, 0.1)',
-                          bgcolor: 'background.paper',
-                          minWidth: 180,
-                          display: hoveredItem === index ? 'block' : 'none',
-                          '&::before': {
-                            content: '""',
-                            position: 'absolute',
-                            top: -5,
-                            left: 0,
-                            width: '100%',
-                            height: 10,
-                          },
+                          paddingTop: '0.75rem',
                         }}
                       >
-                        <List disablePadding>
-                          {item.submenu.map((subItem) => (
-                            <ListItem key={subItem.title} disablePadding>
-                              <Link href={subItem.path} passHref style={{ width: '100%' }}>
-                                <ListItemText 
-                                  primary={subItem.title} 
-                                  primaryTypographyProps={{ 
-                                    sx: { 
-                                      py: 1, 
+                        <Box
+                          sx={{
+                            py: 1.5,
+                            px: 1,
+                            borderRadius: 3,
+                            boxShadow: '0 15px 40px rgba(0, 0, 0, 0.12)',
+                            bgcolor: mode === 'dark' ? 'rgba(30, 41, 59, 0.95)' : 'rgba(255, 255, 255, 0.95)',
+                            backdropFilter: 'blur(12px)',
+                            border: `1px solid ${mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)'}`,
+                            borderTop: `3px solid ${theme.palette.primary.main}`,
+                            minWidth: 220,
+                            overflow: 'hidden',
+                          }}
+                        >
+                          <List disablePadding>
+                            {item.submenu.map((subItem) => (
+                              <ListItem key={subItem.title} disablePadding>
+                                <Link href={subItem.path} passHref style={{ width: '100%', textDecoration: 'none' }}>
+                                  <Box
+                                    sx={{
+                                      py: 1.2,
                                       px: 2,
-                                      fontWeight: 500,
-                                      fontSize: '0.9rem',
+                                      mx: 1,
+                                      my: 0.5,
+                                      borderRadius: 1.5,
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'space-between',
+                                      color: 'text.primary',
+                                      transition: 'all 0.2s ease',
+                                      cursor: 'pointer',
                                       '&:hover': {
                                         color: 'primary.main',
-                                        bgcolor: 'background.accent',
+                                        bgcolor: alpha(theme.palette.primary.main, 0.08),
+                                        transform: 'translateX(4px)',
+                                        '& .sub-icon': {
+                                          opacity: 1,
+                                          transform: 'translateX(0)',
+                                        }
                                       }
-                                    } 
-                                  }} 
-                                />
-                              </Link>
-                            </ListItem>
-                          ))}
-                        </List>
-                      </Box>
-                    </Fade>
-                  )}
+                                    }}
+                                  >
+                                    <Typography
+                                      sx={{
+                                        fontWeight: 600,
+                                        fontSize: '0.9rem',
+                                      }}
+                                    >
+                                      {subItem.title}
+                                    </Typography>
+                                    <ArrowIcon
+                                      className="sub-icon"
+                                      sx={{
+                                        fontSize: '1rem',
+                                        opacity: 0,
+                                        transform: 'translateX(-10px)',
+                                        transition: 'all 0.2s ease'
+                                      }}
+                                    />
+                                  </Box>
+                                </Link>
+                              </ListItem>
+                            ))}
+                          </List>
+                        </Box>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </Box>
               ))}
             </Box>
@@ -323,9 +360,9 @@ export default function Header({ toggleDarkMode, mode }) {
             <CloseIcon />
           </IconButton>
         </Box>
-        
+
         <Divider />
-        
+
         <List sx={{ pt: 1 }}>
           {navItems.map((item, index) => (
             <React.Fragment key={item.title}>
@@ -334,9 +371,9 @@ export default function Header({ toggleDarkMode, mode }) {
                   <ListItemText
                     onClick={() => handleSubmenuToggle(index)}
                     primary={
-                      <Box sx={{ 
-                        display: 'flex', 
-                        alignItems: 'center', 
+                      <Box sx={{
+                        display: 'flex',
+                        alignItems: 'center',
                         justifyContent: 'space-between',
                         color: item.featured ? 'primary.main' : 'text.primary',
                         fontWeight: isActive(item.path) || item.featured ? 700 : 500,
@@ -350,39 +387,39 @@ export default function Header({ toggleDarkMode, mode }) {
                   />
                 ) : (
                   <Link href={item.path} passHref style={{ width: '100%' }}>
-                    <ListItemText 
+                    <ListItemText
                       onClick={handleDrawerToggle}
-                      primary={item.title} 
-                      primaryTypographyProps={{ 
-                        sx: { 
-                          py: 1.5, 
+                      primary={item.title}
+                      primaryTypographyProps={{
+                        sx: {
+                          py: 1.5,
                           px: 2,
                           color: item.featured ? 'primary.main' : 'text.primary',
                           fontWeight: isActive(item.path) || item.featured ? 700 : 500
-                        } 
-                      }} 
+                        }
+                      }}
                     />
                   </Link>
                 )}
               </ListItem>
-              
+
               {item.submenu && (
                 <Collapse in={openSubmenu === index} timeout="auto" unmountOnExit>
                   <List component="div" disablePadding sx={{ bgcolor: 'background.accent', mx: 2, borderRadius: 1 }}>
                     {item.submenu.map((subItem) => (
                       <ListItem key={subItem.title} disablePadding>
                         <Link href={subItem.path} passHref style={{ width: '100%' }}>
-                          <ListItemText 
+                          <ListItemText
                             onClick={handleDrawerToggle}
-                            primary={subItem.title} 
-                            primaryTypographyProps={{ 
-                              sx: { 
-                                py: 1.5, 
+                            primary={subItem.title}
+                            primaryTypographyProps={{
+                              sx: {
+                                py: 1.5,
                                 px: 2,
                                 pl: 4,
                                 fontSize: '0.9rem'
-                              } 
-                            }} 
+                              }
+                            }}
                           />
                         </Link>
                       </ListItem>
@@ -390,11 +427,11 @@ export default function Header({ toggleDarkMode, mode }) {
                   </List>
                 </Collapse>
               )}
-              
+
               <Divider sx={{ my: 0.5 }} />
             </React.Fragment>
           ))}
-          
+
           {/* Bouton Contact (mobile) */}
           <ListItem sx={{ mt: 2, px: 2 }}>
             <Button
@@ -411,7 +448,7 @@ export default function Header({ toggleDarkMode, mode }) {
           </ListItem>
         </List>
       </Drawer>
-      
+
       {/* Espacement pour compenser la hauteur de la navbar fixe */}
       <Toolbar sx={{ height: trigger ? 70 : 90, transition: 'height 0.3s ease' }} />
     </>
