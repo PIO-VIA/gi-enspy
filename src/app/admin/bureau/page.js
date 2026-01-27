@@ -21,7 +21,8 @@ import {
     Alert,
     Tooltip,
     alpha,
-    useTheme
+    useTheme,
+    DialogContentText
 } from '@mui/material';
 import {
     Add,
@@ -72,6 +73,16 @@ export default function BureauManagement() {
     const [memberPreview, setMemberPreview] = useState('');
     const [memberSubmitting, setMemberSubmitting] = useState(false);
 
+    // Edit states
+    const [isEditingMandate, setIsEditingMandate] = useState(false);
+    const [editingMandateId, setEditingMandateId] = useState(null);
+    const [isEditingMember, setIsEditingMember] = useState(false);
+    const [editingMemberId, setEditingMemberId] = useState(null);
+
+    // Delete Confirmation
+    const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
+    const [itemToDelete, setItemToDelete] = useState(null); // { type: 'member', id, name }
+
     useEffect(() => {
         fetchMandates();
     }, []);
@@ -81,7 +92,20 @@ export default function BureauManagement() {
         try {
             const response = await MandatesBoardService.listMandatesApiMandatesGet();
             if (response.code === 200) {
-                setMandates(response.data);
+                const mandatesData = response.data || [];
+                // Fetch members for each mandate
+                const mandatesWithMembers = await Promise.all(
+                    mandatesData.map(async (mandate) => {
+                        try {
+                            const membersRes = await MandatesBoardService.listMandateMembersApiMandatesIdMembersGet(mandate.id);
+                            return { ...mandate, members: membersRes.data || [] };
+                        } catch (mErr) {
+                            console.error(`Error fetching members for mandate ${mandate.id}:`, mErr);
+                            return { ...mandate, members: [] };
+                        }
+                    })
+                );
+                setMandates(mandatesWithMembers);
             } else {
                 setError(response.message || 'Erreur lors du chargement des mandats');
             }
@@ -92,35 +116,56 @@ export default function BureauManagement() {
         }
     };
 
-    const handleOpenMandateDialog = () => {
-        setMandateFormData({
-            name: `Bureau ${mandates.length + 1}`,
-            start_year: new Date().getFullYear(),
-            end_year: new Date().getFullYear() + 1,
-            is_active: true,
-            slogan: '',
-            group_photo_url: ''
-        });
+    const handleOpenMandateDialog = (mandate = null) => {
+        if (mandate) {
+            setMandateFormData({
+                name: mandate.name,
+                start_year: mandate.start_year,
+                end_year: mandate.end_year,
+                is_active: mandate.is_active,
+                slogan: mandate.slogan || '',
+                group_photo_url: mandate.group_photo_url || ''
+            });
+            setIsEditingMandate(true);
+            setEditingMandateId(mandate.id);
+        } else {
+            setMandateFormData({
+                name: `Bureau ${mandates.length + 1}`,
+                start_year: new Date().getFullYear(),
+                end_year: new Date().getFullYear() + 1,
+                is_active: true,
+                slogan: '',
+                group_photo_url: ''
+            });
+            setIsEditingMandate(false);
+            setEditingMandateId(null);
+        }
         setOpenMandateDialog(true);
     };
 
-    const handleCreateMandate = async () => {
+    const handleSaveMandate = async () => {
         setMandateSubmitting(true);
         setError('');
         try {
-            const response = await MandatesBoardService.createMandateApiMandatesPost(mandateFormData);
+            let response;
+            if (isEditingMandate) {
+                response = await MandatesBoardService.updateMandateApiMandatesIdPatch(editingMandateId, mandateFormData);
+            } else {
+                response = await MandatesBoardService.createMandateApiMandatesPost(mandateFormData);
+            }
+
             if (response.code === 200 || response.code === 201) {
-                notify('Mandat créé avec succès !', 'success');
+                notify(isEditingMandate ? 'Mandat mis à jour !' : 'Mandat créé avec succès !', 'success');
                 fetchMandates();
                 setOpenMandateDialog(false);
             } else {
-                const errorMsg = response.message || 'Erreur lors de la création du mandat';
+                const errorMsg = response.message || 'Erreur lors de l\'enregistrement du mandat';
                 setError(errorMsg);
                 notify(errorMsg, 'error');
             }
         } catch (err) {
-            console.error('Create mandate error:', err);
-            const errorMsg = 'Erreur lors de la création du mandat';
+            console.error('Save mandate error:', err);
+            const errorMsg = 'Erreur lors de l\'enregistrement du mandat';
             setError(errorMsg);
             notify(errorMsg, 'error');
         } finally {
@@ -128,17 +173,33 @@ export default function BureauManagement() {
         }
     };
 
-    const handleOpenMemberDialog = (mandateId) => {
+    const handleOpenMemberDialog = (mandateId, member = null) => {
         setSelectedMandateId(mandateId);
-        setMemberFormData({
-            first_name: '',
-            last_name: '',
-            position: '',
-            bio: '',
-            linkedin_url: '',
-            order: mandates.find(m => m.id === mandateId)?.members?.length || 0
-        });
-        setMemberPreview('');
+        if (member) {
+            setMemberFormData({
+                first_name: member.first_name,
+                last_name: member.last_name,
+                position: member.position,
+                bio: member.bio || '',
+                linkedin_url: member.linkedin_url || '',
+                order: member.order || 0
+            });
+            setMemberPreview(member.photo_url || '');
+            setIsEditingMember(true);
+            setEditingMemberId(member.id);
+        } else {
+            setMemberFormData({
+                first_name: '',
+                last_name: '',
+                position: '',
+                bio: '',
+                linkedin_url: '',
+                order: mandates.find(m => m.id === mandateId)?.members?.length || 0
+            });
+            setMemberPreview('');
+            setIsEditingMember(false);
+            setEditingMemberId(null);
+        }
         setMemberFile(null);
         setOpenMemberDialog(true);
     };
@@ -151,43 +212,78 @@ export default function BureauManagement() {
         }
     };
 
-    const handleAddMember = async () => {
+    const handleSaveMember = async () => {
         setMemberSubmitting(true);
         setError('');
         try {
-            let photoUrl = '';
+            let photoUrl = memberPreview;
             if (memberFile) {
                 try {
                     photoUrl = await uploadImage(memberFile);
                 } catch (uploadErr) {
                     console.error('Image upload failed:', uploadErr);
-                    notify('Échec du téléchargement de l\'image, mais le membre sera enregistré sans photo.', 'warning');
+                    notify('Échec du téléchargement de l\'image, mais le membre sera enregistré avec l\'ancienne photo ou sans photo.', 'warning');
                 }
             }
 
-            const payload = {
-                ...memberFormData,
-                mandate_id: selectedMandateId,
-                photo_url: photoUrl
-            };
+            let response;
+            if (isEditingMember) {
+                const payload = {
+                    ...memberFormData,
+                    photo_url: photoUrl
+                };
+                response = await MandatesBoardService.updateMemberApiMandatesMembersMemberIdPatch(editingMemberId, payload);
+            } else {
+                const payload = {
+                    ...memberFormData,
+                    mandate_id: selectedMandateId,
+                    photo_url: photoUrl
+                };
+                response = await MandatesBoardService.addMemberApiMandatesIdMembersPost(selectedMandateId, payload);
+            }
 
-            const response = await MandatesBoardService.addMemberApiMandatesIdMembersPost(selectedMandateId, payload);
             if (response.code === 200 || response.code === 201) {
-                notify('Membre ajouté avec succès !', 'success');
+                notify(isEditingMember ? 'Membre mis à jour !' : 'Membre ajouté avec succès !', 'success');
                 fetchMandates();
                 setOpenMemberDialog(false);
             } else {
-                const errorMsg = response.message || 'Erreur lors de l\'ajout du membre';
+                const errorMsg = response.message || 'Erreur lors de l\'enregistrement du membre';
                 setError(errorMsg);
                 notify(errorMsg, 'error');
             }
         } catch (err) {
-            console.error('Add member error:', err);
-            const errorMsg = 'Erreur lors de l\'ajout du membre';
+            console.error('Save member error:', err);
+            const errorMsg = 'Erreur lors de l\'enregistrement du membre';
             setError(errorMsg);
             notify(errorMsg, 'error');
         } finally {
             setMemberSubmitting(false);
+        }
+    };
+
+    const handleDeleteClick = (type, id, name) => {
+        setItemToDelete({ type, id, name });
+        setDeleteConfirmOpen(true);
+    };
+
+    const handleConfirmDelete = async () => {
+        if (!itemToDelete) return;
+
+        try {
+            if (itemToDelete.type === 'member') {
+                const response = await MandatesBoardService.deleteMemberApiMandatesMembersMemberIdDelete(itemToDelete.id);
+                if (response.code === 200) {
+                    notify('Membre supprimé !', 'success');
+                    fetchMandates();
+                } else {
+                    notify(response.message || 'Erreur lors de la suppression', 'error');
+                }
+            }
+        } catch (err) {
+            notify('Erreur lors de la suppression', 'error');
+        } finally {
+            setDeleteConfirmOpen(false);
+            setItemToDelete(null);
         }
     };
 
@@ -219,8 +315,8 @@ export default function BureauManagement() {
                     <Button
                         variant="contained"
                         color="primary"
-                        startIcon={<GroupsIcon />}
-                        onClick={handleOpenMandateDialog}
+                        startIcon={<Add />}
+                        onClick={() => handleOpenMandateDialog()}
                         sx={{
                             borderRadius: 2,
                             textTransform: 'none',
@@ -268,9 +364,22 @@ export default function BureauManagement() {
                                     sx={{ borderRadius: 1.5, fontWeight: 700 }}
                                 />
                                 {mandate.is_active && <Chip label="Actif" color="success" size="small" sx={{ borderRadius: 1.5, fontWeight: 700 }} />}
-                                <Box sx={{ ml: 'auto', mr: 2 }}>
+                                <Box sx={{ ml: 'auto', mr: 2, display: 'flex', gap: 1 }}>
                                     <Button
                                         variant="outlined"
+                                        size="small"
+                                        color="inherit"
+                                        startIcon={<Edit />}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            handleOpenMandateDialog(mandate);
+                                        }}
+                                        sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
+                                    >
+                                        Gérer
+                                    </Button>
+                                    <Button
+                                        variant="contained"
                                         size="small"
                                         startIcon={<PersonAdd />}
                                         onClick={(e) => {
@@ -279,7 +388,7 @@ export default function BureauManagement() {
                                         }}
                                         sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
                                     >
-                                        Ajouter un membre
+                                        Nouveau membre
                                     </Button>
                                 </Box>
                             </Box>
@@ -287,7 +396,7 @@ export default function BureauManagement() {
                         <AccordionDetails sx={{ bgcolor: alpha(theme.palette.primary.main, 0.01), p: 4 }}>
                             {mandate.members && mandate.members.length > 0 ? (
                                 <Grid container spacing={3}>
-                                    {mandate.members.map((member) => (
+                                    {[...mandate.members].sort((a, b) => (a.order || 0) - (b.order || 0)).map((member) => (
                                         <Grid item xs={12} sm={6} md={4} lg={3} key={member.id}>
                                             <Paper
                                                 elevation={0}
@@ -329,8 +438,21 @@ export default function BureauManagement() {
                                                         </Tooltip>
                                                     )}
                                                     <Tooltip title="Modifier">
-                                                        <IconButton size="small" sx={{ color: 'text.secondary' }}>
+                                                        <IconButton
+                                                            size="small"
+                                                            sx={{ color: 'text.secondary' }}
+                                                            onClick={() => handleOpenMemberDialog(mandate.id, member)}
+                                                        >
                                                             <Edit fontSize="small" />
+                                                        </IconButton>
+                                                    </Tooltip>
+                                                    <Tooltip title="Supprimer">
+                                                        <IconButton
+                                                            size="small"
+                                                            sx={{ color: 'error.main' }}
+                                                            onClick={() => handleDeleteClick('member', member.id, `${member.first_name} ${member.last_name}`)}
+                                                        >
+                                                            <Delete fontSize="small" />
                                                         </IconButton>
                                                     </Tooltip>
                                                 </Box>
@@ -350,7 +472,9 @@ export default function BureauManagement() {
 
             {/* Mandate Dialog */}
             <Dialog open={openMandateDialog} onClose={() => setOpenMandateDialog(false)} maxWidth="xs" fullWidth>
-                <DialogTitle sx={{ fontWeight: 800 }}>Créer un nouveau mandat</DialogTitle>
+                <DialogTitle sx={{ fontWeight: 800 }}>
+                    {isEditingMandate ? `Modifier ${mandateFormData.name}` : 'Créer un nouveau mandat'}
+                </DialogTitle>
                 <DialogContent dividers sx={{ bgcolor: alpha(theme.palette.primary.main, 0.01) }}>
                     <TextField
                         fullWidth
@@ -394,15 +518,22 @@ export default function BureauManagement() {
                 </DialogContent>
                 <DialogActions sx={{ px: 3, py: 2 }}>
                     <Button onClick={() => setOpenMandateDialog(false)} sx={{ textTransform: 'none', fontWeight: 600 }}>Annuler</Button>
-                    <Button variant="contained" onClick={handleCreateMandate} disabled={mandateSubmitting || !mandateFormData.name} sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none' }}>
-                        {mandateSubmitting ? <CircularProgress size={24} /> : 'Créer le mandat'}
+                    <Button
+                        variant="contained"
+                        onClick={handleSaveMandate}
+                        disabled={mandateSubmitting || !mandateFormData.name}
+                        sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none' }}
+                    >
+                        {mandateSubmitting ? <CircularProgress size={24} /> : (isEditingMandate ? 'Enregistrer' : 'Créer le mandat')}
                     </Button>
                 </DialogActions>
             </Dialog>
 
             {/* Member Dialog */}
             <Dialog open={openMemberDialog} onClose={() => setOpenMemberDialog(false)} maxWidth="sm" fullWidth>
-                <DialogTitle sx={{ fontWeight: 800 }}>Ajouter un membre</DialogTitle>
+                <DialogTitle sx={{ fontWeight: 800 }}>
+                    {isEditingMember ? `Modifier ${memberFormData.first_name}` : 'Ajouter un membre'}
+                </DialogTitle>
                 <DialogContent dividers sx={{ bgcolor: alpha(theme.palette.primary.main, 0.01) }}>
                     <Grid container spacing={3}>
                         <Grid item xs={12} sm={7}>
@@ -448,6 +579,16 @@ export default function BureauManagement() {
                                 value={memberFormData.linkedin_url}
                                 onChange={(e) => setMemberFormData({ ...memberFormData, linkedin_url: e.target.value })}
                             />
+                            <TextField
+                                fullWidth
+                                label="Ordre d'affichage"
+                                type="number"
+                                margin="dense"
+                                sx={{ mt: 2, '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
+                                value={memberFormData.order}
+                                onChange={(e) => setMemberFormData({ ...memberFormData, order: parseInt(e.target.value) || 0 })}
+                                helperText="Plus petit = en premier"
+                            />
                         </Grid>
                         <Grid item xs={12} sm={5}>
                             <Box sx={{ textAlign: 'center' }}>
@@ -470,20 +611,53 @@ export default function BureauManagement() {
                                         startIcon={<CloudUpload />}
                                         sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 600 }}
                                     >
-                                        Choisir une photo
+                                        {memberPreview ? 'Changer la photo' : 'Choisir une photo'}
                                     </Button>
                                 </label>
                             </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                            <TextField
+                                fullWidth
+                                label="Biographie / Description"
+                                multiline
+                                rows={3}
+                                margin="dense"
+                                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
+                                value={memberFormData.bio}
+                                onChange={(e) => setMemberFormData({ ...memberFormData, bio: e.target.value })}
+                            />
                         </Grid>
                     </Grid>
                 </DialogContent>
                 <DialogActions sx={{ px: 3, py: 2 }}>
                     <Button onClick={() => setOpenMemberDialog(false)} sx={{ textTransform: 'none', fontWeight: 600 }}>Annuler</Button>
-                    <Button variant="contained" onClick={handleAddMember} disabled={memberSubmitting || !memberFormData.first_name || !memberFormData.last_name || !memberFormData.position} sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none' }}>
-                        {memberSubmitting ? <CircularProgress size={24} /> : 'Ajouter le membre'}
+                    <Button
+                        variant="contained"
+                        onClick={handleSaveMember}
+                        disabled={memberSubmitting || !memberFormData.first_name || !memberFormData.last_name || !memberFormData.position}
+                        sx={{ borderRadius: 2, fontWeight: 700, textTransform: 'none' }}
+                    >
+                        {memberSubmitting ? <CircularProgress size={24} /> : (isEditingMember ? 'Enregistrer' : 'Ajouter le membre')}
                     </Button>
                 </DialogActions>
             </Dialog>
-        </Box>
+
+            {/* Delete Confirmation Dialog */}
+            <Dialog open={deleteConfirmOpen} onClose={() => setDeleteConfirmOpen(false)}>
+                <DialogTitle sx={{ fontWeight: 800, color: 'error.main' }}>Confirmer la suppression</DialogTitle>
+                <DialogContent>
+                    <DialogContentText>
+                        Êtes-vous sûr de vouloir supprimer le membre <strong>{itemToDelete?.name}</strong> ? Cette action est irréversible.
+                    </DialogContentText>
+                </DialogContent>
+                <DialogActions sx={{ p: 2, px: 3 }}>
+                    <Button onClick={() => setDeleteConfirmOpen(false)} sx={{ textTransform: 'none', fontWeight: 600 }}>Annuler</Button>
+                    <Button onClick={handleConfirmDelete} color="error" variant="contained" sx={{ borderRadius: 2, textTransform: 'none', fontWeight: 700 }}>
+                        Supprimer
+                    </Button>
+                </DialogActions>
+            </Dialog>
+        </Box >
     );
 }

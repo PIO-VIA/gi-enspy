@@ -12,6 +12,27 @@ import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
 export class AdministrationService {
     /**
+     * Setup Super Admin
+     * One-time setup for the Super Admin.
+     * Can only be called if no Super Admin exists in the database.
+     * @param requestBody
+     * @returns APIResponse_UserResponse_ Successful Response
+     * @throws ApiError
+     */
+    public static setupSuperAdminApiAdminsSetupSuperAdminPost(
+        requestBody: UserCreate,
+    ): CancelablePromise<APIResponse_UserResponse_> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/admins/setup-super-admin',
+            body: requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: `Validation Error`,
+            },
+        });
+    }
+    /**
      * List Admins
      * List all admin accounts (Super Admin only)
      * @returns APIResponse_List_UserResponse__ Successful Response
