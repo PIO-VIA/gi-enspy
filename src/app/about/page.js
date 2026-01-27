@@ -27,8 +27,10 @@ import {
   Timeline,
   Insights,
   ArrowForward,
-  CheckCircle
+  CheckCircle,
+  LinkedIn
 } from '@mui/icons-material';
+import { IconButton, Tooltip, alpha } from '@mui/material';
 import { motion } from 'framer-motion';
 import { bureausData } from '@/data/about';
 
@@ -680,31 +682,6 @@ export default function AboutPage() {
             </Box>
           </Box>
 
-          {/* Bureau Exécutif */}
-          <Typography
-            variant="h4"
-            component="h3"
-            sx={{
-              fontWeight: 600,
-              mb: 4,
-              position: 'relative',
-              pl: 2,
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                left: 0,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                height: '70%',
-                width: 4,
-                bgcolor: 'primary.main',
-                borderRadius: 2
-              }
-            }}
-          >
-            {currentTeamData.title}
-          </Typography>
-
           <Box
             component={motion.div}
             variants={teamVariants}
@@ -714,24 +691,34 @@ export default function AboutPage() {
             sx={{ mb: 8 }}
           >
             <Grid container spacing={4} justifyContent="center">
-              {currentTeamData.executiveCommittee.map((member, index) => (
-                <Grid item xs={12} sm={6} md={3} key={index}>
+              {currentTeamData.members.map((member, index) => (
+                <Grid item xs={12} sm={6} md={3} lg={3} key={index}>
                   <MotionCard
                     variants={memberVariants}
                     sx={{
                       height: '100%',
-                      borderRadius: 2,
+                      borderRadius: 4,
                       overflow: 'hidden',
-                      boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)',
-                      transition: 'transform 0.3s',
+                      position: 'relative',
+                      background: alpha('#ffffff', 0.8),
+                      backdropFilter: 'blur(10px)',
+                      border: `1px solid ${alpha(theme.palette.primary.main, 0.1)}`,
+                      boxShadow: '0 10px 30px rgba(0, 0, 0, 0.05)',
+                      transition: 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                       '&:hover': {
-                        transform: 'translateY(-10px)',
+                        transform: 'translateY(-12px) scale(1.02)',
+                        boxShadow: `0 20px 40px ${alpha(theme.palette.primary.main, 0.15)}`,
+                        borderColor: theme.palette.primary.main,
+                        '& .member-socials': {
+                          opacity: 1,
+                          transform: 'translateY(0)'
+                        }
                       },
                     }}
                   >
                     <Box
                       sx={{
-                        height: 280,
+                        height: 240,
                         overflow: 'hidden',
                         position: 'relative',
                       }}
@@ -744,93 +731,71 @@ export default function AboutPage() {
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
-                          transition: 'transform 0.5s',
-                          '&:hover': {
-                            transform: 'scale(1.05)',
-                          },
                         }}
                       />
+                      {/* Social Overlay */}
+                      <Box
+                        className="member-socials"
+                        sx={{
+                          position: 'absolute',
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          p: 2,
+                          background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%)',
+                          display: 'flex',
+                          justifyContent: 'center',
+                          opacity: 0,
+                          transform: 'translateY(10px)',
+                          transition: 'all 0.3s ease'
+                        }}
+                      >
+                        {member.linkedin_url && (
+                          <Tooltip title="LinkedIn Profile">
+                            <IconButton
+                              component="a"
+                              href={member.linkedin_url}
+                              target="_blank"
+                              size="small"
+                              sx={{
+                                color: 'white',
+                                bgcolor: alpha(theme.palette.primary.main, 0.8),
+                                '&:hover': { bgcolor: theme.palette.primary.main }
+                              }}
+                            >
+                              <LinkedIn fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                      </Box>
                     </Box>
-                    <CardContent sx={{ textAlign: 'center' }}>
-                      <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                    <CardContent sx={{ textAlign: 'center', p: 2 }}>
+                      <Typography
+                        variant="subtitle1"
+                        sx={{
+                          fontWeight: 800,
+                          fontSize: '1rem',
+                          lineHeight: 1.2,
+                          mb: 0.5,
+                          color: 'text.primary',
+                          textTransform: 'uppercase',
+                          letterSpacing: 0.5
+                        }}
+                      >
                         {member.name}
                       </Typography>
-                      <Typography variant="body2" color="primary" sx={{ fontWeight: 500 }}>
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          fontWeight: 600,
+                          color: 'primary.main',
+                          display: 'block',
+                          letterSpacing: 0.5
+                        }}
+                      >
                         {member.role}
                       </Typography>
                     </CardContent>
-                  </MotionCard>
-                </Grid>
-              ))}
-            </Grid>
-          </Box>
-
-          {/* Bureau Élargi */}
-          <Typography
-            variant="h4"
-            component="h3"
-            sx={{
-              fontWeight: 600,
-              mb: 4,
-              position: 'relative',
-              pl: 2,
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                left: 0,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                height: '70%',
-                width: 4,
-                bgcolor: 'primary.main',
-                borderRadius: 2
-              }
-            }}
-          >
-            Bureau Élargi
-          </Typography>
-
-          <Box
-            component={motion.div}
-            variants={teamVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            <Grid container spacing={3}>
-              {currentTeamData.extendedCommittee.map((member, index) => (
-                <Grid item xs={6} sm={4} md={3} key={index}>
-                  <MotionCard
-                    variants={memberVariants}
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      p: 2,
-                      height: '100%',
-                      transition: 'transform 0.3s',
-                      '&:hover': {
-                        transform: 'translateY(-5px)',
-                        boxShadow: 3
-                      },
-                    }}
-                  >
-                    <Avatar
-                      src={member.image || "/images/placeholder-avatar.jpg"}
-                      alt={member.name}
-                      sx={{
-                        width: 60,
-                        height: 60,
-                        mr: 2,
-                      }}
-                    />
-                    <Box>
-                      <Typography variant="subtitle1" sx={{ fontWeight: 600, fontSize: '0.9rem' }}>
-                        {member.name}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ fontSize: '0.8rem' }}>
-                        {member.role}
-                      </Typography>
-                    </Box>
                   </MotionCard>
                 </Grid>
               ))}
