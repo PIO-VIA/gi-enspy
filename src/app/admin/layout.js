@@ -7,6 +7,7 @@ import Sidebar from '@/components/admin/Sidebar';
 
 const AdminContent = ({ children }) => {
     const { user, loading } = useAuth();
+    const [isCollapsed, setIsCollapsed] = React.useState(false);
     const router = useRouter();
     const pathname = usePathname();
 
@@ -39,15 +40,16 @@ const AdminContent = ({ children }) => {
     // Main admin layout
     return (
         <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#F8FAFC' }}>
-            <Sidebar />
+            <Sidebar collapsed={isCollapsed} onToggle={() => setIsCollapsed(!isCollapsed)} />
             <Box
                 component="main"
                 sx={{
                     flexGrow: 1,
-                    ml: '250px',
                     minHeight: '100vh',
                     display: 'flex',
                     flexDirection: 'column',
+                    transition: 'margin 0.3s ease',
+                    width: isCollapsed ? 'calc(100% - 80px)' : 'calc(100% - 250px)',
                 }}
             >
                 <Box

@@ -50,47 +50,38 @@ export default function LoginPage() {
                 minHeight: '100vh',
                 display: 'flex',
                 alignItems: 'center',
-                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)',
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
                 position: 'relative',
                 overflow: 'hidden',
                 py: 12
             }}
         >
-            {/* Animated background shapes */}
+            {/* Animated background elements */}
             <Box
                 component={motion.div}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.1 }}
-                transition={{ duration: 2 }}
-                sx={{
-                    position: 'absolute',
-                    top: '-10%',
-                    left: '-10%',
-                    width: '40%',
-                    height: '40%',
-                    borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%)',
-                    filter: 'blur(60px)',
+                animate={{
+                    scale: [1, 1.2, 1],
+                    opacity: [0.3, 0.5, 0.3],
                 }}
-            />
-            <Box
-                component={motion.div}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.1 }}
-                transition={{ duration: 2, delay: 0.5 }}
+                transition={{
+                    duration: 8,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                }}
                 sx={{
                     position: 'absolute',
-                    bottom: '-10%',
-                    right: '-10%',
-                    width: '50%',
-                    height: '50%',
+                    top: '10%',
+                    right: '10%',
+                    width: '300px',
+                    height: '300px',
                     borderRadius: '50%',
-                    background: 'radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%)',
+                    background: 'radial-gradient(circle, #D0600E 0%, transparent 70%)',
                     filter: 'blur(80px)',
+                    zIndex: 0
                 }}
             />
 
-            <Container maxWidth="sm">
+            <Container maxWidth="sm" sx={{ position: 'relative', zIndex: 1 }}>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -114,10 +105,11 @@ export default function LoginPage() {
                                     justifyContent: 'center',
                                     mx: 'auto',
                                     mb: 3,
-                                    boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+                                    boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+                                    background: 'linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%)',
                                 }}
                             >
-                                <LockOutlined sx={{ fontSize: 40, color: theme.palette.primary.main }} />
+                                <LockOutlined sx={{ fontSize: 40, color: '#D0600E' }} />
                             </Box>
                         </motion.div>
                         <Typography
@@ -127,12 +119,11 @@ export default function LoginPage() {
                                 color: 'white',
                                 letterSpacing: -1,
                                 mb: 1,
-                                textShadow: '0 2px 10px rgba(0,0,0,0.1)'
                             }}
                         >
                             Administration
                         </Typography>
-                        <Typography variant="h6" sx={{ color: 'rgba(255, 255, 255, 0.9)', fontWeight: 500 }}>
+                        <Typography variant="h6" sx={{ color: 'rgba(255, 255, 255, 0.7)', fontWeight: 500 }}>
                             Club Génie Informatique - ENSPY
                         </Typography>
                     </Box>
@@ -142,14 +133,14 @@ export default function LoginPage() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.4, delay: 0.2 }}
-                        elevation={24}
+                        elevation={0}
                         sx={{
-                            p: 5,
+                            p: { xs: 3, md: 5 },
                             borderRadius: 4,
-                            bgcolor: 'rgba(255, 255, 255, 0.95)',
+                            bgcolor: 'rgba(15, 23, 42, 0.8)',
                             backdropFilter: 'blur(20px)',
-                            border: '1px solid rgba(255, 255, 255, 0.3)',
-                            boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
                         }}
                     >
                         <Typography
@@ -158,20 +149,20 @@ export default function LoginPage() {
                                 fontWeight: 700,
                                 mb: 1,
                                 textAlign: 'center',
-                                color: theme.palette.text.primary
+                                color: 'white'
                             }}
                         >
-                            Connexion
+                            Espace Personnel
                         </Typography>
                         <Typography
                             variant="body2"
                             sx={{
-                                color: theme.palette.text.secondary,
+                                color: 'rgba(255, 255, 255, 0.5)',
                                 mb: 4,
                                 textAlign: 'center'
                             }}
                         >
-                            Accédez à votre espace d'administration
+                            Veuillez vous identifier pour continuer
                         </Typography>
 
                         {error && (
@@ -185,8 +176,11 @@ export default function LoginPage() {
                                     sx={{
                                         mb: 3,
                                         borderRadius: 2,
+                                        bgcolor: 'rgba(211, 47, 47, 0.1)',
+                                        color: '#ffcdd2',
+                                        border: '1px solid rgba(211, 47, 47, 0.3)',
                                         '& .MuiAlert-icon': {
-                                            fontSize: 24
+                                            color: '#ef5350'
                                         }
                                     }}
                                 >
@@ -210,14 +204,14 @@ export default function LoginPage() {
                                     mb: 2,
                                     '& .MuiOutlinedInput-root': {
                                         borderRadius: 2,
-                                        transition: 'all 0.3s',
-                                        '&:hover': {
-                                            boxShadow: `0 0 0 2px ${alpha(theme.palette.primary.main, 0.1)}`,
-                                        },
-                                        '&.Mui-focused': {
-                                            boxShadow: `0 0 0 2px ${alpha(theme.palette.primary.main, 0.2)}`,
-                                        },
+                                        bgcolor: 'rgba(255, 255, 255, 0.03)',
+                                        color: 'white',
+                                        '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.1)' },
+                                        '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                                        '&.Mui-focused fieldset': { borderColor: '#D0600E' },
                                     },
+                                    '& .MuiInputLabel-root': { color: 'rgba(255, 255, 255, 0.5)' },
+                                    '& .MuiInputLabel-root.Mui-focused': { color: '#D0600E' },
                                 }}
                             />
                             <TextField
@@ -236,6 +230,7 @@ export default function LoginPage() {
                                             <IconButton
                                                 onClick={() => setShowPassword(!showPassword)}
                                                 edge="end"
+                                                sx={{ color: 'rgba(255, 255, 255, 0.3)' }}
                                             >
                                                 {showPassword ? <VisibilityOff /> : <Visibility />}
                                             </IconButton>
@@ -246,14 +241,14 @@ export default function LoginPage() {
                                     mb: 3,
                                     '& .MuiOutlinedInput-root': {
                                         borderRadius: 2,
-                                        transition: 'all 0.3s',
-                                        '&:hover': {
-                                            boxShadow: `0 0 0 2px ${alpha(theme.palette.primary.main, 0.1)}`,
-                                        },
-                                        '&.Mui-focused': {
-                                            boxShadow: `0 0 0 2px ${alpha(theme.palette.primary.main, 0.2)}`,
-                                        },
+                                        bgcolor: 'rgba(255, 255, 255, 0.03)',
+                                        color: 'white',
+                                        '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.1)' },
+                                        '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                                        '&.Mui-focused fieldset': { borderColor: '#D0600E' },
                                     },
+                                    '& .MuiInputLabel-root': { color: 'rgba(255, 255, 255, 0.5)' },
+                                    '& .MuiInputLabel-root.Mui-focused': { color: '#D0600E' },
                                 }}
                             />
 
@@ -270,16 +265,21 @@ export default function LoginPage() {
                                     fontSize: '1rem',
                                     textTransform: 'none',
                                     borderRadius: 2,
-                                    background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.dark} 100%)`,
-                                    boxShadow: `0 4px 16px ${alpha(theme.palette.primary.main, 0.4)}`,
+                                    bgcolor: '#D0600E',
+                                    boxShadow: '0 8px 16px rgba(208, 96, 14, 0.3)',
                                     transition: 'all 0.3s',
                                     '&:hover': {
+                                        bgcolor: '#E87D40',
                                         transform: 'translateY(-2px)',
-                                        boxShadow: `0 8px 24px ${alpha(theme.palette.primary.main, 0.5)}`,
+                                        boxShadow: '0 12px 20px rgba(208, 96, 14, 0.4)',
                                     },
                                     '&:active': {
                                         transform: 'translateY(0)',
                                     },
+                                    '&.Mui-disabled': {
+                                        bgcolor: 'rgba(208, 96, 14, 0.3)',
+                                        color: 'rgba(255, 255, 255, 0.3)'
+                                    }
                                 }}
                             >
                                 {isLoading ? (
@@ -291,15 +291,15 @@ export default function LoginPage() {
                         </form>
 
                         <Box sx={{ mt: 3, textAlign: 'center' }}>
-                            <Typography variant="caption" sx={{ color: theme.palette.text.secondary }}>
-                                Plateforme sécurisée • Version 1.0
+                            <Typography variant="caption" sx={{ color: 'rgba(255, 255, 255, 0.3)' }}>
+                                Accès réservé aux administrateurs
                             </Typography>
                         </Box>
                     </Paper>
 
-                    <Box sx={{ mt: 3, textAlign: 'center' }}>
-                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                            © 2026 Club Génie Informatique ENSPY. Tous droits réservés.
+                    <Box sx={{ mt: 4, textAlign: 'center' }}>
+                        <Typography variant="body2" sx={{ color: 'rgba(255, 255, 255, 0.4)' }}>
+                            © 2026 Club Génie Informatique ENSPY.
                         </Typography>
                     </Box>
                 </motion.div>

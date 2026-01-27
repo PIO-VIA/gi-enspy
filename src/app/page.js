@@ -595,7 +595,7 @@ export default function HomePage() {
               variant="outlined"
               color="primary"
               component={Link}
-              href="/activities/projects"
+              href="/activities#projets"
               endIcon={<ArrowForward />}
               sx={{ px: 4, py: 1.5, fontWeight: 600 }}
             >
