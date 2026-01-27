@@ -4,6 +4,7 @@ import { Box, CircularProgress } from '@mui/material';
 import { useAuth, AuthProvider } from '@/context/AuthContext';
 import { useRouter, usePathname } from 'next/navigation';
 import Sidebar from '@/components/admin/Sidebar';
+import { NotificationProvider } from '@/context/NotificationContext';
 
 const AdminContent = ({ children }) => {
     const { user, loading } = useAuth();
@@ -72,7 +73,9 @@ const AdminContent = ({ children }) => {
 export default function AdminLayout({ children }) {
     return (
         <AuthProvider>
-            <AdminContent>{children}</AdminContent>
+            <NotificationProvider>
+                <AdminContent>{children}</AdminContent>
+            </NotificationProvider>
         </AuthProvider>
     );
 }

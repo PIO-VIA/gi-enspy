@@ -36,9 +36,11 @@ import {
 } from '@mui/icons-material';
 import { MandatesBoardService } from '@/lib/services/MandatesBoardService';
 import { uploadImage } from '@/lib/services/cloudinary';
+import { useNotification } from '@/context/NotificationContext';
 
 export default function BureauManagement() {
     const theme = useTheme();
+    const { notify } = useNotification();
     const [mandates, setMandates] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -104,16 +106,23 @@ export default function BureauManagement() {
 
     const handleCreateMandate = async () => {
         setMandateSubmitting(true);
+        setError('');
         try {
             const response = await MandatesBoardService.createMandateApiMandatesPost(mandateFormData);
-            if (response.code === 200) {
+            if (response.code === 200 || response.code === 201) {
+                notify('Mandat créé avec succès !', 'success');
                 fetchMandates();
                 setOpenMandateDialog(false);
             } else {
-                setError(response.message || 'Erreur lors de la création du mandat');
+                const errorMsg = response.message || 'Erreur lors de la création du mandat';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         } catch (err) {
-            setError('Erreur lors de la création du mandat');
+            console.error('Create mandate error:', err);
+            const errorMsg = 'Erreur lors de la création du mandat';
+            setError(errorMsg);
+            notify(errorMsg, 'error');
         } finally {
             setMandateSubmitting(false);
         }
@@ -144,10 +153,16 @@ export default function BureauManagement() {
 
     const handleAddMember = async () => {
         setMemberSubmitting(true);
+        setError('');
         try {
             let photoUrl = '';
             if (memberFile) {
-                photoUrl = await uploadImage(memberFile);
+                try {
+                    photoUrl = await uploadImage(memberFile);
+                } catch (uploadErr) {
+                    console.error('Image upload failed:', uploadErr);
+                    notify('Échec du téléchargement de l\'image, mais le membre sera enregistré sans photo.', 'warning');
+                }
             }
 
             const payload = {
@@ -157,14 +172,20 @@ export default function BureauManagement() {
             };
 
             const response = await MandatesBoardService.addMemberApiMandatesIdMembersPost(selectedMandateId, payload);
-            if (response.code === 200) {
+            if (response.code === 200 || response.code === 201) {
+                notify('Membre ajouté avec succès !', 'success');
                 fetchMandates();
                 setOpenMemberDialog(false);
             } else {
-                setError(response.message || 'Erreur lors de l\'ajout du membre');
+                const errorMsg = response.message || 'Erreur lors de l\'ajout du membre';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         } catch (err) {
-            setError('Erreur lors de l\'ajout du membre');
+            console.error('Add member error:', err);
+            const errorMsg = 'Erreur lors de l\'ajout du membre';
+            setError(errorMsg);
+            notify(errorMsg, 'error');
         } finally {
             setMemberSubmitting(false);
         }

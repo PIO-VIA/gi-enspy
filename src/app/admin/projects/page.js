@@ -41,12 +41,14 @@ import {
 } from '@mui/icons-material';
 import { ProjectsService } from '@/lib/services/ProjectsService';
 import { uploadImage } from '@/lib/services/cloudinary';
+import { useNotification } from '@/context/NotificationContext';
 
 const CATEGORIES = ['Web', 'Mobile', 'IA', 'IoT', 'Autre'];
 const STATUSES = ['Terminé', 'En cours', 'Prototype'];
 
 export default function ProjectsManagement() {
   const theme = useTheme();
+  const { notify } = useNotification();
   const [projects, setProjects] = useState([]);
   const [filteredProjects, setFilteredProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -162,7 +164,12 @@ export default function ProjectsManagement() {
     try {
       let finalImageUrl = editProject?.image_url || null;
       if (imageFile) {
-        finalImageUrl = await uploadImage(imageFile);
+        try {
+          finalImageUrl = await uploadImage(imageFile);
+        } catch (uploadErr) {
+          console.error('Image upload failed:', uploadErr);
+          notify('Échec du téléchargement de l\'image, mais le projet sera enregistré sans image.', 'warning');
+        }
       }
 
       const payload = {
@@ -182,15 +189,20 @@ export default function ProjectsManagement() {
         response = await ProjectsService.createProjectApiProjectsPost(payload);
       }
 
-      if (response.code === 200) {
+      if (response.code === 200 || response.code === 201) {
+        notify(editProject ? 'Projet mis à jour avec succès !' : 'Projet créé avec succès !', 'success');
         fetchProjects();
         handleCloseDialog();
       } else {
-        setError(response.message || 'Erreur lors de l\'enregistrement');
+        const errorMsg = response.message || 'Erreur lors de l\'enregistrement';
+        setError(errorMsg);
+        notify(errorMsg, 'error');
       }
     } catch (err) {
       console.error('Submit error:', err);
-      setError('Erreur lors de l\'enregistrement du projet');
+      const errorMsg = 'Une erreur inattendue est survenue lors de l\'enregistrement.';
+      setError(errorMsg);
+      notify(errorMsg, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -201,12 +213,17 @@ export default function ProjectsManagement() {
       try {
         const response = await ProjectsService.deleteProjectApiProjectsIdDelete(id);
         if (response.code === 200) {
+          notify('Projet supprimé avec succès !', 'success');
           fetchProjects();
         } else {
-          setError(response.message || 'Erreur lors de la suppression');
+          const errorMsg = response.message || 'Erreur lors de la suppression';
+          setError(errorMsg);
+          notify(errorMsg, 'error');
         }
       } catch (err) {
-        setError('Erreur lors de la suppression');
+        const errorMsg = 'Erreur lors de la suppression';
+        setError(errorMsg);
+        notify(errorMsg, 'error');
       }
     }
   };

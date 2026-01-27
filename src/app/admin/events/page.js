@@ -41,11 +41,13 @@ import {
 } from '@mui/icons-material';
 import { EventsService } from '@/lib/services/EventsService';
 import { uploadImage } from '@/lib/services/cloudinary';
+import { useNotification } from '@/context/NotificationContext';
 
 const EVENT_TYPES = ['Hackathon', 'Workshop', 'Conférence', 'Compétition', 'Autre'];
 
 export default function EventsManagement() {
     const theme = useTheme();
+    const { notify } = useNotification();
     const [events, setEvents] = useState([]);
     const [filteredEvents, setFilteredEvents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -145,7 +147,12 @@ export default function EventsManagement() {
         try {
             let finalImageUrl = editEvent?.image_url || null;
             if (imageFile) {
-                finalImageUrl = await uploadImage(imageFile);
+                try {
+                    finalImageUrl = await uploadImage(imageFile);
+                } catch (uploadErr) {
+                    console.error('Image upload failed:', uploadErr);
+                    notify('Échec du téléchargement de l\'image, mais l\'événement sera enregistré sans image.', 'warning');
+                }
             }
 
             const payload = {
@@ -160,14 +167,20 @@ export default function EventsManagement() {
                 response = await EventsService.createEventApiEventsPost(payload);
             }
 
-            if (response.code === 200) {
+            if (response.code === 200 || response.code === 201) {
+                notify(editEvent ? 'Événement mis à jour avec succès !' : 'Événement créé avec succès !', 'success');
                 fetchEvents();
                 handleCloseDialog();
             } else {
-                setError(response.message || 'Erreur lors de l\'enregistrement');
+                const errorMsg = response.message || 'Erreur lors de l\'enregistrement';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         } catch (err) {
-            setError('Erreur lors de l\'enregistrement de l\'événement');
+            console.error('Submit error:', err);
+            const errorMsg = 'Une erreur inattendue est survenue lors de l\'enregistrement.';
+            setError(errorMsg);
+            notify(errorMsg, 'error');
         } finally {
             setSubmitting(false);
         }
@@ -178,12 +191,17 @@ export default function EventsManagement() {
             try {
                 const response = await EventsService.deleteEventApiEventsIdDelete(id);
                 if (response.code === 200) {
+                    notify('Événement supprimé avec succès !', 'success');
                     fetchEvents();
                 } else {
-                    setError(response.message || 'Erreur lors de la suppression');
+                    const errorMsg = response.message || 'Erreur lors de la suppression';
+                    setError(errorMsg);
+                    notify(errorMsg, 'error');
                 }
             } catch (err) {
-                setError('Erreur lors de la suppression');
+                const errorMsg = 'Erreur lors de la suppression';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         }
     };

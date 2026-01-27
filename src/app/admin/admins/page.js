@@ -40,9 +40,11 @@ import {
 import { AdministrationService } from '@/lib/services/AdministrationService';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
+import { useNotification } from '@/context/NotificationContext';
 
 export default function AdminsManagement() {
     const theme = useTheme();
+    const { notify } = useNotification();
     const { user, loading: authLoading } = useAuth();
     const router = useRouter();
     const [admins, setAdmins] = useState([]);
@@ -104,14 +106,20 @@ export default function AdminsManagement() {
 
         try {
             const response = await AdministrationService.createAdminApiAdminsPost(formData);
-            if (response.code === 200) {
+            if (response.code === 200 || response.code === 201) {
+                notify('Administrateur créé avec succès !', 'success');
                 fetchAdmins();
                 handleCloseDialog();
             } else {
-                setError(response.message || 'Erreur lors de la création');
+                const errorMsg = response.message || 'Erreur lors de la création';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         } catch (err) {
-            setError('Erreur lors de la création de l\'administrateur');
+            console.error('Create admin error:', err);
+            const errorMsg = 'Une erreur inattendue est survenue lors de la création.';
+            setError(errorMsg);
+            notify(errorMsg, 'error');
         } finally {
             setSubmitting(false);
         }
@@ -119,19 +127,24 @@ export default function AdminsManagement() {
 
     const handleDelete = async (id) => {
         if (id === user?.id) {
-            alert("Vous ne pouvez pas supprimer votre propre compte.");
+            notify("Vous ne pouvez pas supprimer votre propre compte.", 'warning');
             return;
         }
         if (window.confirm('Voulez-vous vraiment supprimer cet administrateur ?')) {
             try {
                 const response = await AdministrationService.deleteAdminApiAdminsAdminIdDelete(id);
                 if (response.code === 200) {
+                    notify('Administrateur supprimé avec succès !', 'success');
                     fetchAdmins();
                 } else {
-                    setError(response.message || 'Erreur lors de la suppression');
+                    const errorMsg = response.message || 'Erreur lors de la suppression';
+                    setError(errorMsg);
+                    notify(errorMsg, 'error');
                 }
             } catch (err) {
-                setError('Erreur lors de la suppression');
+                const errorMsg = 'Erreur lors de la suppression';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         }
     };

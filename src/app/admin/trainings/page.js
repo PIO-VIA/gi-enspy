@@ -38,9 +38,11 @@ import {
 } from '@mui/icons-material';
 import { TrainingsService } from '@/lib/services/TrainingsService';
 import { uploadImage } from '@/lib/services/cloudinary';
+import { useNotification } from '@/context/NotificationContext';
 
 export default function TrainingsManagement() {
     const theme = useTheme();
+    const { notify } = useNotification();
     const [trainings, setTrainings] = useState([]);
     const [filteredTrainings, setFilteredTrainings] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -131,7 +133,12 @@ export default function TrainingsManagement() {
         try {
             let finalImageUrl = editTraining?.image_url || null;
             if (imageFile) {
-                finalImageUrl = await uploadImage(imageFile);
+                try {
+                    finalImageUrl = await uploadImage(imageFile);
+                } catch (uploadErr) {
+                    console.error('Image upload failed:', uploadErr);
+                    notify('Échec du téléchargement de l\'image, mais la formation sera enregistrée sans image.', 'warning');
+                }
             }
 
             const payload = {
@@ -146,14 +153,20 @@ export default function TrainingsManagement() {
                 response = await TrainingsService.createFormationApiFormationsPost(payload);
             }
 
-            if (response.code === 200) {
+            if (response.code === 200 || response.code === 201) {
+                notify(editTraining ? 'Formation mise à jour avec succès !' : 'Formation créée avec succès !', 'success');
                 fetchTrainings();
                 handleCloseDialog();
             } else {
-                setError(response.message || 'Erreur lors de l\'enregistrement');
+                const errorMsg = response.message || 'Erreur lors de l\'enregistrement';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         } catch (err) {
-            setError('Erreur lors de l\'enregistrement de la formation');
+            console.error('Submit error:', err);
+            const errorMsg = 'Une erreur inattendue est survenue lors de l\'enregistrement.';
+            setError(errorMsg);
+            notify(errorMsg, 'error');
         } finally {
             setSubmitting(false);
         }
@@ -164,12 +177,17 @@ export default function TrainingsManagement() {
             try {
                 const response = await TrainingsService.deleteFormationApiFormationsIdDelete(id);
                 if (response.code === 200) {
+                    notify('Formation supprimée avec succès !', 'success');
                     fetchTrainings();
                 } else {
-                    setError(response.message || 'Erreur lors de la suppression');
+                    const errorMsg = response.message || 'Erreur lors de la suppression';
+                    setError(errorMsg);
+                    notify(errorMsg, 'error');
                 }
             } catch (err) {
-                setError('Erreur lors de la suppression');
+                const errorMsg = 'Erreur lors de la suppression';
+                setError(errorMsg);
+                notify(errorMsg, 'error');
             }
         }
     };
