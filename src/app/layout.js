@@ -8,6 +8,7 @@ import Header from '@/components/Header';
 import Footer from "@/components/Footer";
 
 import { Inter } from 'next/font/google';
+import { useRouter, usePathname } from 'next/navigation';
 import NextTopLoader from "nextjs-toploader";
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -20,14 +21,16 @@ const inter = Inter({
 export default function RootLayout({ children }) {
   const [mode, setMode] = useState('light');
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
+  const isAdmin = pathname?.startsWith('/admin');
 
   const theme = useMemo(() => createCustomTheme(mode), [mode]);
 
   useEffect(() => {
     setMounted(true);
-    
+
     const savedMode = localStorage.getItem('theme-mode');
-    
+
     if (savedMode) {
       setMode(savedMode);
     }
@@ -52,7 +55,7 @@ export default function RootLayout({ children }) {
         <meta name="keywords" content="Club GI, ENSPY, Polytechnique Yaoundé, génie informatique, programmation, technologie, innovation, projets étudiants, Cameroun" />
         <meta name="author" content="Club GI ENSPY" />
         <meta name="robots" content="index, follow" />
-        
+
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Club GI ENSPY - L'excellence en informatique à Polytechnique Yaoundé" />
@@ -61,40 +64,40 @@ export default function RootLayout({ children }) {
         <meta property="og:url" content="https://www.gi-enspy.com" />
         <meta property="og:site_name" content="Club GI ENSPY" />
         <meta property="og:locale" content="fr_FR" />
-        
+
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Club GI ENSPY - L'excellence en informatique à Polytechnique Yaoundé" />
         <meta name="twitter:description" content="Découvrez les projets innovants, formations et événements du Club de Génie Informatique de l'École Nationale Supérieure Polytechnique de Yaoundé." />
         <meta name="twitter:image" content="/hero.jpg" />
-        
+
         {/* Responsive design */}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        
+
         {/* Favicon et liens d'icônes */}
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        
+
         {/* Canonical URL */}
         <link rel="canonical" href="https://www.gi-enspy.com" />
-        
+
         {/* Contrôle du thème pour les navigateurs mobiles */}
         <meta name="theme-color" content={mode === 'dark' ? '#121212' : '#ffffff'} />
       </Head>
       <body>
         <ThemeProvider theme={theme}>
           <CssBaseline />
-          
+
           {/* Indicateur de chargement pour la navigation */}
-          <NextTopLoader 
+          <NextTopLoader
             color={theme.palette.primary.main}
             showSpinner={false}
             height={3}
           />
-          
+
           {/* Schéma structuré pour l'organisation */}
           <script type="application/ld+json">
             {JSON.stringify({
@@ -118,10 +121,10 @@ export default function RootLayout({ children }) {
               }
             })}
           </script>
-          
+
           {/* En-tête */}
-          <Header toggleDarkMode={toggleDarkMode} mode={mode} />
-          
+          {!isAdmin && <Header toggleDarkMode={toggleDarkMode} mode={mode} />}
+
           {/* Contenu principal avec animation de transition */}
           <AnimatePresence mode="wait">
             <motion.main
@@ -133,9 +136,9 @@ export default function RootLayout({ children }) {
               {children}
             </motion.main>
           </AnimatePresence>
-          
+
           {/* Pied de page */}
-          <Footer />
+          {!isAdmin && <Footer />}
         </ThemeProvider>
       </body>
     </html>
