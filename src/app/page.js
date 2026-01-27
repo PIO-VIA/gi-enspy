@@ -28,8 +28,8 @@ const MotionCard = motion(Card);
 // Animation pour le défilement
 const scrollRevealVariants = {
   hidden: { opacity: 0, y: 50 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: { duration: 0.6, ease: 'easeOut' }
   }
@@ -41,20 +41,23 @@ const featuredProjects = [
     title: "Assistant IA pour Étudiants",
     description: "Un chatbot alimenté par GPT pour aider les étudiants dans leurs études d'informatique.",
     image: "/project/ai-assistant.png",
-    link: "#"
+    link: "/projects/3"
+
   },
   {
     title: "Application Mobile de Campus",
     description: "Application mobile pour aider les étudiants à naviguer sur le campus et accéder aux ressources.",
     image: "/project/app_mobile.jpg",
-    link: "#"
+    link: "/projects/1"
+
   },
   {
     title: "Projet antivirus",
     description: "Une antivurs performant conçus par la cellule projet du club GI.",
     image: "/project/antivirus.jpg",
-    link: "/activities/projects/library-system"
+    link: "/projects/7"
   }
+
 ];
 
 const upcomingEvents = [
@@ -111,10 +114,10 @@ export default function HomePage() {
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down('md'));
   const isExtraSmallScreen = useMediaQuery(theme.breakpoints.down('sm'));
-  
+
   // Références pour l'animation au scroll
   const sectionsRef = useRef([]);
-  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -126,12 +129,12 @@ export default function HomePage() {
       },
       { threshold: 0.1 }
     );
-    
+
     // Observer tous les éléments avec la classe section-animate
     document.querySelectorAll('.section-animate').forEach((section) => {
       observer.observe(section);
     });
-    
+
     return () => observer.disconnect();
   }, []);
 
@@ -199,7 +202,7 @@ export default function HomePage() {
                 >
                   École Nationale Supérieure Polytechnique de Yaoundé
                 </Typography>
-                
+
                 <MotionTypography
                   variant="h1"
                   component="h1"
@@ -285,7 +288,7 @@ export default function HomePage() {
                 </MotionBox>
               </MotionBox>
             </Grid>
-            
+
             <Grid item xs={12} md={6} sx={{ order: { xs: 1, md: 2 }, mb: { xs: 4, md: 0 } }}>
               <MotionBox
                 sx={{
@@ -331,7 +334,7 @@ export default function HomePage() {
                   </Typography>
                 </Paper>
                 <Paper
-                  elevation={4}Histoire du Club GI
+                  elevation={4} Histoire du Club GI
                   sx={{
                     position: 'absolute',
                     top: { xs: '-10px', md: '40px' },
@@ -355,7 +358,7 @@ export default function HomePage() {
           </Grid>
         </Container>
       </Box>
-      
+
       {/* Section À propos */}
       <Box
         className="section-animate"
@@ -391,10 +394,10 @@ export default function HomePage() {
                 sx={{ mb: 4, color: 'text.secondary' }}
                 className="animate-text"
               >
-                Fondé en 2012, le Club GI est une association étudiante dynamique dédiée à l'innovation 
-                et au partage de connaissances dans le domaine du génie informatique. Depuis sa création, 
-                le club a servi de plateforme pour explorer, apprendre et collaborer sur des projets 
-                informatiques innovants. En tant que 11ème bureau exécutif, nous poursuivons cette 
+                Fondé en 2012, le Club GI est une association étudiante dynamique dédiée à l'innovation
+                et au partage de connaissances dans le domaine du génie informatique. Depuis sa création,
+                le club a servi de plateforme pour explorer, apprendre et collaborer sur des projets
+                informatiques innovants. En tant que 11ème bureau exécutif, nous poursuivons cette
                 tradition d'excellence et d'innovation.
               </Typography>
               <Box display="flex" justifyContent={{ xs: 'center', md: 'flex-start' }}>
@@ -419,14 +422,14 @@ export default function HomePage() {
                 }}
                 className="animate-grid"
               >
-                <Card sx={{ 
-                  borderRadius: 2, 
+                <Card sx={{
+                  borderRadius: 2,
                   boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-                  height: '100%' 
+                  height: '100%'
                 }}>
                   <CardContent>
-                    <Box 
-                      sx={{ 
+                    <Box
+                      sx={{
                         display: 'flex',
                         justifyContent: 'center',
                         mb: 2
@@ -442,15 +445,15 @@ export default function HomePage() {
                     </Typography>
                   </CardContent>
                 </Card>
-                
-                <Card sx={{ 
-                  borderRadius: 2, 
+
+                <Card sx={{
+                  borderRadius: 2,
                   boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-                  height: '100%'  
+                  height: '100%'
                 }}>
                   <CardContent>
-                    <Box 
-                      sx={{ 
+                    <Box
+                      sx={{
                         display: 'flex',
                         justifyContent: 'center',
                         mb: 2
@@ -466,18 +469,18 @@ export default function HomePage() {
                     </Typography>
                   </CardContent>
                 </Card>
-                
-                <Card 
-                  sx={{ 
-                    borderRadius: 2, 
+
+                <Card
+                  sx={{
+                    borderRadius: 2,
                     boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
                     gridColumn: { xs: 'auto', sm: '1 / span 2' },
-                    height: '100%' 
+                    height: '100%'
                   }}
                 >
                   <CardContent>
-                    <Box 
-                      sx={{ 
+                    <Box
+                      sx={{
                         display: 'flex',
                         justifyContent: 'center',
                         mb: 2
@@ -751,13 +754,13 @@ export default function HomePage() {
                     alt={event.title}
                   />
                   <CardContent sx={{ flex: '1 0 auto', p: 3 }}>
-                    <Typography 
-                      variant="caption" 
-                      component="p" 
-                      sx={{ 
-                        color: 'primary.main', 
+                    <Typography
+                      variant="caption"
+                      component="p"
+                      sx={{
+                        color: 'primary.main',
                         fontWeight: 600,
-                        mb: 1 
+                        mb: 1
                       }}
                     >
                       {event.date}
@@ -835,10 +838,10 @@ export default function HomePage() {
             zIndex: 1,
           }}
         />
-        
+
         <Container maxWidth="md" sx={{ position: 'relative', zIndex: 2 }}>
-          <Box 
-            sx={{ 
+          <Box
+            sx={{
               textAlign: 'center',
               display: 'flex',
               flexDirection: 'column',
@@ -848,8 +851,8 @@ export default function HomePage() {
             <Typography
               variant="h2"
               component="h2"
-              sx={{ 
-                fontWeight: 700, 
+              sx={{
+                fontWeight: 700,
                 mb: 3,
                 maxWidth: 900,
                 mx: 'auto'
@@ -870,7 +873,7 @@ export default function HomePage() {
               }}
               className="animate-text"
             >
-              Que vous soyez débutant ou expert en informatique, nous vous accueillons pour apprendre, 
+              Que vous soyez débutant ou expert en informatique, nous vous accueillons pour apprendre,
               développer vos compétences et concrétiser vos idées dans un environnement collaboratif.
             </Typography>
             <Box

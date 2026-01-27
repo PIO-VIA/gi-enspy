@@ -18,23 +18,25 @@ import {
   useTheme,
   useMediaQuery
 } from '@mui/material';
-import { 
-  Code, 
-  School, 
-  Event, 
-  ArrowForward, 
-  CalendarToday, 
+import {
+  Code,
+  School,
+  Event,
+  ArrowForward,
+  CalendarToday,
   AccessTime,
   LocationOn
 } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { projectsData } from '@/data/projects';
+
 
 // Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 60 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: {
       duration: 0.6,
@@ -45,80 +47,19 @@ const fadeInUp = {
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: index => ({ 
-    opacity: 1, 
+  visible: index => ({
+    opacity: 1,
     y: 0,
     transition: {
-      delay: index * 0.1, 
-      duration: 0.5, 
+      delay: index * 0.1,
+      duration: 0.5,
       ease: "easeOut"
     }
   })
 };
 
-// Données pour les différentes activités
-const projectsData = [
-  {
-    id: 1,
-    title: "Application Mobile Campus",
-    description: "Application pour aider les étudiants à naviguer sur le campus, accéder aux horaires des cours et aux ressources académiques.",
-    image: "/images/projects/campus-app.jpg",
-    category: "Mobile",
-    status: "En cours",
-    tech: ["React Native", "Firebase", "Node.js"],
-    link: "/activities/projects/campus-app"
-  },
-  {
-    id: 2,
-    title: "Système de Gestion de Bibliothèque",
-    description: "Plateforme web pour gérer les emprunts et retours de livres de la bibliothèque de l'ENSPY.",
-    image: "/images/projects/library-system.jpg",
-    category: "Web",
-    status: "Terminé",
-    tech: ["React", "Express", "MongoDB"],
-    link: "/activities/projects/library-system"
-  },
-  {
-    id: 3,
-    title: "Assistant IA pour Étudiants",
-    description: "Chatbot alimenté par GPT pour aider les étudiants dans leurs études d'informatique.",
-    image: "/images/projects/ai-assistant.jpg",
-    category: "IA",
-    status: "En cours",
-    tech: ["Python", "TensorFlow", "OpenAI API"],
-    link: "/activities/projects/ai-assistant"
-  },
-  {
-    id: 4,
-    title: "Plateforme de Covoiturage",
-    description: "Application web permettant aux étudiants de l'ENSPY de partager des trajets pour le transport quotidien.",
-    image: "/images/projects/carpooling.jpg",
-    category: "Web",
-    status: "En cours",
-    tech: ["Vue.js", "Laravel", "MySQL"],
-    link: "/activities/projects/carpooling"
-  },
-  {
-    id: 5,
-    title: "Système IoT de Surveillance Environnementale",
-    description: "Réseau de capteurs pour surveiller les conditions environnementales sur le campus (température, humidité, qualité de l'air).",
-    image: "/images/projects/environmental-monitoring.jpg",
-    category: "IoT",
-    status: "Prototype",
-    tech: ["Arduino", "ESP32", "MQTT", "React"],
-    link: "/activities/projects/environmental-monitoring"
-  },
-  {
-    id: 6,
-    title: "Plateforme d'E-learning",
-    description: "Site web offrant des cours et ressources d'apprentissage pour les étudiants en informatique.",
-    image: "/images/projects/e-learning.jpg",
-    category: "Web",
-    status: "Terminé",
-    tech: ["Next.js", "MongoDB", "AWS"],
-    link: "/activities/projects/e-learning"
-  }
-];
+// Données pour les différentes activités - removed duplicate projectsData
+
 
 const trainingsData = [
   {
@@ -223,17 +164,17 @@ export default function ActivitiesPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [tabValue, setTabValue] = useState(0);
   const [projectFilter, setProjectFilter] = useState('all');
-  
+
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
   };
-  
+
   const handleProjectFilterChange = (filter) => {
     setProjectFilter(filter);
   };
-  
-  const filteredProjects = projectFilter === 'all' 
-    ? projectsData 
+
+  const filteredProjects = projectFilter === 'all'
+    ? projectsData
     : projectsData.filter(project => project.category.toLowerCase() === projectFilter.toLowerCase());
 
   // Animation au défilement
@@ -253,7 +194,7 @@ export default function ActivitiesPage() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    
+
     document.querySelectorAll('.scroll-trigger').forEach(el => {
       observer.observe(el);
     });
@@ -293,7 +234,7 @@ export default function ActivitiesPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Box
           sx={{
             position: 'absolute',
@@ -337,7 +278,7 @@ export default function ActivitiesPage() {
                     lineHeight: 1.6,
                   }}
                 >
-                  Découvrez les projets, formations et événements organisés par le Club GI 
+                  Découvrez les projets, formations et événements organisés par le Club GI
                   pour développer vos compétences et votre réseau.
                 </Typography>
               </motion.div>
@@ -347,16 +288,16 @@ export default function ActivitiesPage() {
       </Box>
 
       {/* Tabs de navigation */}
-      <Box 
-        sx={{ 
-          bgcolor: 'background.paper', 
-          position: 'sticky', 
-          top: 70, 
+      <Box
+        sx={{
+          bgcolor: 'background.paper',
+          position: 'sticky',
+          top: 70,
           zIndex: 10,
-          borderBottom: 1, 
+          borderBottom: 1,
           borderColor: 'divider',
-          boxShadow: theme.palette.mode === 'light' 
-            ? '0 2px 10px rgba(0, 0, 0, 0.05)' 
+          boxShadow: theme.palette.mode === 'light'
+            ? '0 2px 10px rgba(0, 0, 0, 0.05)'
             : '0 2px 10px rgba(0, 0, 0, 0.2)',
         }}
       >
@@ -375,19 +316,19 @@ export default function ActivitiesPage() {
               }
             }}
           >
-            <Tab 
-              label="Projets" 
-              icon={<Code />} 
+            <Tab
+              label="Projets"
+              icon={<Code />}
               iconPosition="start"
             />
-            <Tab 
-              label="Formations" 
-              icon={<School />} 
+            <Tab
+              label="Formations"
+              icon={<School />}
               iconPosition="start"
             />
-            <Tab 
-              label="Événements" 
-              icon={<Event />} 
+            <Tab
+              label="Événements"
+              icon={<Event />}
               iconPosition="start"
             />
           </Tabs>
@@ -427,13 +368,13 @@ export default function ActivitiesPage() {
                 </Box>
 
                 {/* Filtres de projets */}
-                <Box 
-                  sx={{ 
-                    display: 'flex', 
+                <Box
+                  sx={{
+                    display: 'flex',
                     justifyContent: 'center',
                     flexWrap: 'wrap',
                     gap: 1,
-                    mb: 4 
+                    mb: 4
                   }}
                 >
                   {['all', 'web', 'mobile', 'ia', 'iot'].map((filter) => (
@@ -442,7 +383,7 @@ export default function ActivitiesPage() {
                       variant={projectFilter === filter ? 'contained' : 'outlined'}
                       size="small"
                       onClick={() => handleProjectFilterChange(filter)}
-                      sx={{ 
+                      sx={{
                         textTransform: 'capitalize',
                         px: 2,
                         py: 0.7,
@@ -464,8 +405,8 @@ export default function ActivitiesPage() {
                         initial="hidden"
                         animate="visible"
                       >
-                        <Card 
-                          sx={{ 
+                        <Card
+                          sx={{
                             height: '100%',
                             display: 'flex',
                             flexDirection: 'column',
@@ -494,17 +435,17 @@ export default function ActivitiesPage() {
                                 gap: 1
                               }}
                             >
-                              <Chip 
-                                label={project.category} 
-                                size="small" 
-                                color="primary" 
+                              <Chip
+                                label={project.category}
+                                size="small"
+                                color="primary"
                                 sx={{ fontWeight: 600 }}
                               />
-                              <Chip 
-                                label={project.status} 
-                                size="small" 
+                              <Chip
+                                label={project.status}
+                                size="small"
                                 variant="outlined"
-                                sx={{ 
+                                sx={{
                                   bgcolor: 'background.paper',
                                   fontWeight: 600
                                 }}
@@ -518,7 +459,7 @@ export default function ActivitiesPage() {
                             <Typography variant="body2" color="text.secondary" paragraph>
                               {project.description}
                             </Typography>
-                            
+
                             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 2 }}>
                               {project.tech.map((tech, i) => (
                                 <Chip
@@ -530,23 +471,24 @@ export default function ActivitiesPage() {
                                 />
                               ))}
                             </Box>
-                            
+
                             <Button
                               component={Link}
-                              href={project.link}
+                              href={`/projects/${project.id}`}
                               color="primary"
                               endIcon={<ArrowForward />}
                               sx={{ mt: 'auto', fontWeight: 600 }}
                             >
                               Voir le projet
                             </Button>
+
                           </CardContent>
                         </Card>
                       </motion.div>
                     </Grid>
                   ))}
                 </Grid>
-                
+
                 {/* CTA pour soumission de projets */}
                 <Box
                   sx={{
@@ -643,8 +585,8 @@ export default function ActivitiesPage() {
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               display: 'flex',
                               flexDirection: { xs: 'column', sm: 'row' },
                               height: '100%',
@@ -664,7 +606,7 @@ export default function ActivitiesPage() {
                             />
                             <CardContent sx={{ flex: '1 0 auto', p: 3 }}>
                               <Box sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', mb: 1 }}>
-                                <Chip 
+                                <Chip
                                   label={training.level}
                                   size="small"
                                   color="primary"
@@ -677,22 +619,22 @@ export default function ActivitiesPage() {
                                   </Typography>
                                 </Box>
                               </Box>
-                              
+
                               <Typography variant="h5" component="h3" gutterBottom sx={{ fontWeight: 600 }}>
                                 {training.title}
                               </Typography>
-                              
+
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {training.description}
                               </Typography>
-                              
+
                               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                                 <AccessTime sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
                                 <Typography variant="body2" color="text.secondary">
                                   {training.duration}
                                 </Typography>
                               </Box>
-                              
+
                               <Button
                                 component={Link}
                                 href={training.link}
@@ -745,8 +687,8 @@ export default function ActivitiesPage() {
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               height: '100%',
                               display: 'flex',
                               flexDirection: 'column',
@@ -767,7 +709,7 @@ export default function ActivitiesPage() {
                               alt={training.title}
                             />
                             <CardContent sx={{ flexGrow: 1, p: 3 }}>
-                              <Chip 
+                              <Chip
                                 label={training.level}
                                 size="small"
                                 color="primary"
@@ -779,7 +721,7 @@ export default function ActivitiesPage() {
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {training.description}
                               </Typography>
-                              
+
                               <Box sx={{ mt: 'auto' }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                                   <AccessTime sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
@@ -787,7 +729,7 @@ export default function ActivitiesPage() {
                                     {training.duration}
                                   </Typography>
                                 </Box>
-                                
+
                                 <Button
                                   component={Link}
                                   href={training.link}
@@ -804,7 +746,7 @@ export default function ActivitiesPage() {
                       </Grid>
                     ))}
                 </Grid>
-                
+
                 {/* CTA pour demande de formations */}
                 <Box
                   sx={{
@@ -901,8 +843,8 @@ export default function ActivitiesPage() {
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               display: 'flex',
                               flexDirection: { xs: 'column', sm: 'row' },
                               height: '100%',
@@ -922,22 +864,22 @@ export default function ActivitiesPage() {
                             />
                             <CardContent sx={{ flex: '1 0 auto', p: 3 }}>
                               <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
-                                <Chip 
+                                <Chip
                                   label={event.type}
                                   size="small"
                                   color="primary"
                                   sx={{ fontWeight: 600 }}
                                 />
                               </Box>
-                              
+
                               <Typography variant="h5" component="h3" gutterBottom sx={{ fontWeight: 600 }}>
                                 {event.title}
                               </Typography>
-                              
+
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {event.description}
                               </Typography>
-                              
+
                               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 2 }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                                   <CalendarToday sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
@@ -945,7 +887,7 @@ export default function ActivitiesPage() {
                                     {event.date}
                                   </Typography>
                                 </Box>
-                                
+
                                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                                   <LocationOn sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
                                   <Typography variant="body2" color="text.secondary">
@@ -953,7 +895,7 @@ export default function ActivitiesPage() {
                                   </Typography>
                                 </Box>
                               </Box>
-                              
+
                               <Button
                                 component={Link}
                                 href={event.link}
@@ -1006,8 +948,8 @@ export default function ActivitiesPage() {
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               height: '100%',
                               display: 'flex',
                               flexDirection: 'column',
@@ -1030,7 +972,7 @@ export default function ActivitiesPage() {
                               alt={event.title}
                             />
                             <CardContent sx={{ flexGrow: 1, p: 3 }}>
-                              <Chip 
+                              <Chip
                                 label={event.type}
                                 size="small"
                                 variant="outlined"
@@ -1042,7 +984,7 @@ export default function ActivitiesPage() {
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {event.description}
                               </Typography>
-                              
+
                               <Box sx={{ mt: 'auto' }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                                   <CalendarToday sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
@@ -1050,14 +992,14 @@ export default function ActivitiesPage() {
                                     {event.date}
                                   </Typography>
                                 </Box>
-                                
+
                                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                                   <LocationOn sx={{ fontSize: 16, mr: 0.5, color: 'text.secondary' }} />
                                   <Typography variant="body2" color="text.secondary">
                                     {event.location}
                                   </Typography>
                                 </Box>
-                                
+
                                 <Button
                                   component={Link}
                                   href={event.link}
@@ -1074,7 +1016,7 @@ export default function ActivitiesPage() {
                       </Grid>
                     ))}
                 </Grid>
-                
+
                 {/* CTA pour inscription aux événements */}
                 <Box
                   sx={{

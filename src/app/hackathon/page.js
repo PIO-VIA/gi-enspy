@@ -60,10 +60,37 @@ const fadeInUp = {
     y: 0,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
+      ease: [0.6, 0.05, 0.01, 0.9]
     }
   }
 };
+
+const floatingAnimation = {
+  animate: {
+    y: [0, -10, 0],
+    transition: {
+      duration: 3,
+      repeat: Infinity,
+      ease: "easeInOut"
+    }
+  }
+};
+
+const glowAnimation = {
+  animate: {
+    boxShadow: [
+      "0 0 0px rgba(255, 255, 255, 0)",
+      "0 0 20px rgba(255, 255, 255, 0.4)",
+      "0 0 0px rgba(255, 255, 255, 0)"
+    ],
+    transition: {
+      duration: 2,
+      repeat: Infinity,
+      ease: "easeInOut"
+    }
+  }
+};
+
 
 
 
@@ -271,7 +298,8 @@ export default function HackathonPage() {
           color: 'white',
           textAlign: 'center',
           overflow: 'hidden',
-          background: 'linear-gradient(135deg, #1a237e 0%, #0d47a1 100%)',
+          background: 'linear-gradient(135deg, #D0600E 0%, #A34800 100%)',
+
         }}
       >
         {/* Animated Background Elements */}
@@ -300,26 +328,41 @@ export default function HackathonPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <Chip
-              label="PROCHAINEMENT"
-              sx={{
-                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                color: 'white',
-                fontWeight: 700,
-                mb: 3,
-                px: 2
-              }}
-            />
+            <Box
+              component={motion.div}
+              variants={floatingAnimation}
+              animate="animate"
+            >
+              <Chip
+                label="PROCHAINEMENT"
+                sx={{
+                  bgcolor: 'rgba(255, 255, 255, 0.15)',
+                  color: 'white',
+                  fontWeight: 800,
+                  mb: 3,
+                  px: 3,
+                  py: 1.5,
+                  fontSize: '0.9rem',
+                  letterSpacing: 2,
+                  backdropFilter: 'blur(10px)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)'
+                }}
+              />
+            </Box>
+
             <Typography
               variant="h1"
               sx={{
-                fontWeight: 800,
-                fontSize: { xs: '3.5rem', md: '5rem' },
+                fontWeight: 900,
+                fontSize: { xs: '3.5rem', md: '6rem' },
                 mb: 2,
-                textShadow: '0 4px 12px rgba(0,0,0,0.3)'
+                textShadow: '0 10px 30px rgba(0,0,0,0.4)',
+                letterSpacing: -2,
+                lineHeight: 1
               }}
             >
-              HackVerse <span style={{ color: '#64ffda' }}>2026</span>
+              HackVerse <span style={{ color: '#ffffff', opacity: 0.8 }}>2026</span>
             </Typography>
             <Typography
               variant="h5"
@@ -337,21 +380,26 @@ export default function HackathonPage() {
 
             <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 3, justifyContent: 'center' }}>
               <Button
+                component={motion.button}
+                whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(255, 255, 255, 0.4)' }}
+                whileTap={{ scale: 0.95 }}
                 variant="contained"
                 size="large"
                 sx={{
-                  bgcolor: '#64ffda',
-                  color: '#1a237e',
+                  bgcolor: '#ffffff',
+                  color: '#D0600E',
                   px: 6,
-                  py: 2,
-                  fontWeight: 700,
-                  fontSize: '1.1rem',
+                  py: 2.5,
+                  fontWeight: 800,
+                  fontSize: '1.2rem',
                   borderRadius: 2,
-                  '&:hover': { bgcolor: '#4fe3c1' }
+                  boxShadow: '0 10px 20px rgba(0,0,0,0.1)',
+                  '&:hover': { bgcolor: '#ffffff' }
                 }}
               >
                 Être informé du lancement
               </Button>
+
               <Button
                 variant="outlined"
                 size="large"
@@ -367,7 +415,8 @@ export default function HackathonPage() {
                   fontWeight: 600,
                   fontSize: '1.1rem',
                   borderRadius: 2,
-                  '&:hover': { borderColor: '#64ffda', color: '#64ffda', bgcolor: 'rgba(100, 255, 218, 0.05)' }
+                  '&:hover': { borderColor: '#ffffff', color: '#ffffff', bgcolor: 'rgba(255, 255, 255, 0.1)' }
+
                 }}
               >
                 Voir l'édition 2025
