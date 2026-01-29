@@ -334,7 +334,7 @@ export default function HomePage() {
                   </Typography>
                 </Paper>
                 <Paper
-                  elevation={4} Histoire du Club GI
+                  elevation={4}
                   sx={{
                     position: 'absolute',
                     top: { xs: '-10px', md: '40px' },

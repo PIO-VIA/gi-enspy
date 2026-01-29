@@ -5,7 +5,6 @@ import {
   Container,
   Typography,
   Grid,
-  Link as MuiLink,
   Button,
   TextField,
   IconButton,
@@ -180,20 +179,20 @@ export default function Footer() {
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                 {mainLinks.map((link) => (
                   <Link key={link.title} href={link.path} passHref>
-                    <MuiLink
-                      underline="none"
+                    <Box
                       sx={{
+                        underline: 'none',
                         color: 'text.secondary',
                         fontSize: '0.9rem',
                         transition: 'color 0.2s ease-in-out',
+                        cursor: 'pointer',
                         '&:hover': {
                           color: 'primary.main',
-                        },
-                        display: 'block',
+                        }
                       }}
                     >
                       {link.title}
-                    </MuiLink>
+                    </Box>
                   </Link>
                 ))}
               </Box>
@@ -206,20 +205,20 @@ export default function Footer() {
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
                 {otherLinks.map((link) => (
                   <Link key={link.title} href={link.path} passHref>
-                    <MuiLink
-                      underline="none"
+                    <Box
                       sx={{
+                        underline: 'none',
                         color: 'text.secondary',
                         fontSize: '0.9rem',
                         transition: 'color 0.2s ease-in-out',
+                        cursor: 'pointer',
                         '&:hover': {
                           color: 'primary.main',
-                        },
-                        display: 'block',
+                        }
                       }}
                     >
                       {link.title}
-                    </MuiLink>
+                    </Box>
                   </Link>
                 ))}
               </Box>
@@ -240,29 +239,41 @@ export default function Footer() {
                 </Box>
                 <Box sx={{ display: 'flex', gap: 2 }}>
                   <Email color="primary" sx={{ fontSize: 22 }} />
-                  <MuiLink
+                  <Link
                     href="mailto:clubinfoenspy@gmail.com"
-                    underline="none"
-                    sx={{
-                      color: 'text.secondary',
-                      '&:hover': { color: 'primary.main' },
-                    }}
+                    passHref
                   >
-                    clubinfoenspy@gmail.com
-                  </MuiLink>
+                    <Box
+                      sx={{
+                        color: 'text.secondary',
+                        '&:hover': { color: 'primary.main' },
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1,
+                      }}
+                    >
+                      clubinfoenspy@gmail.com
+                    </Box>
+                  </Link>
                 </Box>
                 <Box sx={{ display: 'flex', gap: 2 }}>
                   <Phone color="primary" sx={{ fontSize: 22 }} />
-                  <MuiLink
+                  <Link
                     href="tel:+237683862442"
-                    underline="none"
-                    sx={{
-                      color: 'text.secondary',
-                      '&:hover': { color: 'primary.main' },
-                    }}
+                    passHref
                   >
-                    +237 683 86 24 42
-                  </MuiLink>
+                    <Box
+                      sx={{
+                        color: 'text.secondary',
+                        '&:hover': { color: 'primary.main' },
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 1,
+                      }}
+                    >
+                      +237 683 86 24 42
+                    </Box>
+                  </Link>
                 </Box>
               </Box>
             </Grid>
@@ -288,8 +299,7 @@ export default function Footer() {
           
           <Box sx={{ display: 'flex', gap: 3 }}>
             <Link href="/privacy" passHref>
-              <MuiLink
-                underline="none"
+              <Box
                 sx={{
                   color: 'text.secondary',
                   fontSize: '0.85rem',
@@ -297,11 +307,10 @@ export default function Footer() {
                 }}
               >
                 Confidentialité
-              </MuiLink>
+              </Box>
             </Link>
             <Link href="/terms" passHref>
-              <MuiLink
-                underline="none"
+              <Box
                 sx={{
                   color: 'text.secondary',
                   fontSize: '0.85rem',
@@ -309,7 +318,7 @@ export default function Footer() {
                 }}
               >
                 Conditions d'utilisation
-              </MuiLink>
+              </Box>
             </Link>
           </Box>
           

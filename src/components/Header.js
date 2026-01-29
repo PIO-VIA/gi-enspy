@@ -17,11 +17,9 @@ import {
   useMediaQuery,
   useScrollTrigger,
   Fade,
-  Link as MuiLink,
-  alpha,
   Typography
 } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
+import { useTheme, alpha } from '@mui/material/styles';
 import {
   Menu as MenuIcon,
   Close as CloseIcon,
@@ -128,7 +126,6 @@ export default function Header({ toggleDarkMode, mode }) {
             {/* Logo */}
             <Link href="/" passHref>
               <Box
-                component="a"
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
@@ -172,7 +169,6 @@ export default function Header({ toggleDarkMode, mode }) {
                 >
                   <Link href={item.path} passHref>
                     <Button
-                      component="a"
                       sx={{
                         color: 'text.primary',
                         mx: 1,
