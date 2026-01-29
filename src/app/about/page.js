@@ -434,97 +434,91 @@ export default function AboutPage() {
               }}
             />
 
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {/* Conteneur des éléments de la timeline */}
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0, width: '100%' }}>
               {achievements.map((item, index) => (
                 <Box
                   key={index}
                   sx={{
-                    position: 'relative'
+                    display: 'flex',
+                    flexDirection: { xs: 'column', md: index % 2 === 0 ? 'row' : 'row-reverse' },
+                    alignItems: { xs: 'flex-start', md: 'center' },
+                    position: 'relative',
+                    mb: { xs: 4, md: 0 },
+                    minHeight: { md: 200 }
                   }}
                 >
+                  {/* Point central sur la ligne */}
                   <Box
                     sx={{
-                      display: 'flex',
-                      flexDirection: { xs: 'row', md: index % 2 === 0 ? 'row' : 'row-reverse' },
-                      position: 'relative',
-                      padding: { xs: '0 0 0 50px', md: 0 },
+                      position: 'absolute',
+                      width: 24,
+                      height: 24,
+                      borderRadius: '50%',
+                      bgcolor: 'primary.main',
+                      border: '4px solid',
+                      borderColor: 'background.accent',
+                      left: { xs: 20, md: '50%' },
+                      transform: 'translateX(-50%)',
+                      zIndex: 2,
+                      display: { xs: 'none', md: 'block' }
+                    }}
+                  />
+
+                  {/* Côté Date */}
+                  <Box
+                    sx={{
+                      width: { xs: '100%', md: '50%' },
+                      textAlign: { xs: 'left', md: index % 2 === 0 ? 'right' : 'left' },
+                      pr: { xs: 0, md: index % 2 === 0 ? 6 : 0 },
+                      pl: { xs: 6, md: index % 2 === 0 ? 0 : 6 },
+                      mb: { xs: 1, md: 0 }
                     }}
                   >
-                    {/* Point sur la ligne de temps */}
-                    <Box
+                    <Typography
+                      variant="h3"
+                      color="primary"
                       sx={{
-                        position: 'absolute',
-                        width: 20,
-                        height: 20,
-                        borderRadius: '50%',
-                        bgcolor: 'primary.main',
-                        top: { xs: 0, md: 20 },
-                        left: { xs: 12, md: '50%' },
-                        transform: { xs: 'none', md: 'translateX(-50%)' },
-                        zIndex: 1,
-                      }}
-                    />
-
-                    {/* Date */}
-                    <Box
-                      sx={{
-                        position: { xs: 'absolute', md: 'relative' },
-                        top: { xs: 0, md: 'auto' },
-                        left: { xs: 50, md: 'auto' },
-                        width: { xs: 'auto', md: '50%' },
-                        pr: { xs: 0, md: index % 2 === 0 ? 4 : 0 },
-                        pl: { xs: 0, md: index % 2 === 0 ? 0 : 4 },
-                        textAlign: { xs: 'left', md: index % 2 === 0 ? 'right' : 'left' },
-                        display: { xs: 'block', md: 'flex' },
-                        flexDirection: { md: index % 2 === 0 ? 'row-reverse' : 'row' },
-                        alignItems: 'center',
-                        justifyContent: 'space-between'
+                        fontWeight: 800,
+                        opacity: 0.8,
+                        fontSize: { xs: '2rem', md: '3rem' }
                       }}
                     >
-                      <Typography
-                        variant="h4"
-                        color="primary"
-                        sx={{
-                          fontWeight: 700,
-                          mt: { xs: 0, md: 1 }
-                        }}
-                      >
-                        {item.year}
-                      </Typography>
-                    </Box>
+                      {item.year}
+                    </Typography>
+                  </Box>
 
-                    {/* Contenu */}
-                    <Box
+                  {/* Côté Contenu */}
+                  <Box
+                    sx={{
+                      width: { xs: '100%', md: '50%' },
+                      pr: { xs: 0, md: index % 2 === 0 ? 0 : 6 },
+                      pl: { xs: 6, md: index % 2 === 0 ? 6 : 0 },
+                    }}
+                  >
+                    <Paper
+                      elevation={0}
                       sx={{
-                        width: { xs: '100%', md: '50%' },
-                        mt: { xs: 6, md: 0 },
-                        pr: { xs: 0, md: index % 2 === 0 ? 0 : 4 },
-                        pl: { xs: 0, md: index % 2 === 0 ? 4 : 0 },
-                      }}
-                    >
-                      <Paper
-                        elevation={2}
-                        sx={{
-                          p: 3,
-                          borderRadius: 2,
-                          borderLeft: '4px solid',
+                        p: 3,
+                        borderRadius: 3,
+                        border: '1px solid',
+                        borderColor: alpha(theme.palette.primary.main, 0.1),
+                        bgcolor: 'background.paper',
+                        transition: 'all 0.3s ease',
+                        '&:hover': {
+                          transform: 'translateY(-5px)',
+                          boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
                           borderColor: 'primary.main',
-                          mb: 4,
-                          transition: 'transform 0.3s',
-                          '&:hover': {
-                            transform: 'translateY(-5px)',
-                            boxShadow: 3
-                          }
-                        }}
-                      >
-                        <Typography variant="h6" gutterBottom sx={{ fontWeight: 600 }}>
-                          {item.title}
-                        </Typography>
-                        <Typography variant="body2" color="text.secondary">
-                          {item.description}
-                        </Typography>
-                      </Paper>
-                    </Box>
+                        }
+                      }}
+                    >
+                      <Typography variant="h6" gutterBottom sx={{ fontWeight: 700, color: 'text.primary' }}>
+                        {item.title}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                        {item.description}
+                      </Typography>
+                    </Paper>
                   </Box>
                 </Box>
               ))}
@@ -694,11 +688,13 @@ export default function AboutPage() {
           >
             <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
               {currentTeamData.members.map((member, index) => (
-                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(25% - 24px)', lg: '1 1 calc(25% - 24px)' } }} key={index}>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(25% - 24px)', lg: '1 1 calc(25% - 24px)' }, display: 'flex' }} key={index}>
                   <MotionCard
                     variants={memberVariants}
                     sx={{
-                      height: '100%',
+                      width: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
                       borderRadius: 4,
                       overflow: 'hidden',
                       position: 'relative',

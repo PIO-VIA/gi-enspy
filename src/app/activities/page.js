@@ -303,16 +303,17 @@ export default function ActivitiesPage() {
                 {/* Liste des projets */}
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   {filteredProjects.map((project, index) => (
-                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={project.id}>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' }, display: 'flex' }} key={project.id}>
                       <motion.div
                         custom={index}
                         variants={cardVariants}
                         initial="hidden"
                         animate="visible"
+                        style={{ width: '100%', display: 'flex' }}
                       >
                         <Card
                           sx={{
-                            height: '100%',
+                            width: '100%',
                             display: 'flex',
                             flexDirection: 'column',
                             borderRadius: 2,
@@ -483,18 +484,19 @@ export default function ActivitiesPage() {
                   {trainingsData
                     .filter(training => training.upcoming)
                     .map((training, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' } }} key={training.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' }, display: 'flex' }} key={training.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
+                          style={{ width: '100%', display: 'flex' }}
                         >
                           <Card
                             sx={{
                               display: 'flex',
                               flexDirection: { xs: 'column', sm: 'row' },
-                              height: '100%',
+                              width: '100%',
                               borderRadius: 2,
                               overflow: 'hidden',
                               boxShadow: '0 10px 20px rgba(0,0,0,0.1)',
@@ -585,16 +587,17 @@ export default function ActivitiesPage() {
                   {trainingsData
                     .filter(training => !training.upcoming)
                     .map((training, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={training.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' }, display: 'flex' }} key={training.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
+                          style={{ width: '100%', display: 'flex' }}
                         >
                           <Card
                             sx={{
-                              height: '100%',
+                              width: '100%',
                               display: 'flex',
                               flexDirection: 'column',
                               borderRadius: 2,
@@ -741,18 +744,19 @@ export default function ActivitiesPage() {
                   {eventsData
                     .filter(event => event.upcoming)
                     .map((event, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' } }} key={event.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' }, display: 'flex' }} key={event.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
+                          style={{ width: '100%', display: 'flex' }}
                         >
                           <Card
                             sx={{
                               display: 'flex',
                               flexDirection: { xs: 'column', sm: 'row' },
-                              height: '100%',
+                              width: '100%',
                               borderRadius: 2,
                               overflow: 'hidden',
                               boxShadow: '0 10px 20px rgba(0,0,0,0.1)',
@@ -846,16 +850,17 @@ export default function ActivitiesPage() {
                   {eventsData
                     .filter(event => !event.upcoming)
                     .map((event, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={event.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' }, display: 'flex' }} key={event.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
+                          style={{ width: '100%', display: 'flex' }}
                         >
                           <Card
                             sx={{
-                              height: '100%',
+                              width: '100%',
                               display: 'flex',
                               flexDirection: 'column',
                               borderRadius: 2,
