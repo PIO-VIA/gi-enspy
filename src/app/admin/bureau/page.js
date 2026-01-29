@@ -8,7 +8,6 @@ import {
     Accordion,
     AccordionSummary,
     AccordionDetails,
-    Grid,
     Avatar,
     Chip,
     IconButton,
@@ -395,9 +394,9 @@ export default function BureauManagement() {
                         </AccordionSummary>
                         <AccordionDetails sx={{ bgcolor: alpha(theme.palette.primary.main, 0.01), p: 4 }}>
                             {mandate.members && mandate.members.length > 0 ? (
-                                <Grid container spacing={3}>
+                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
                                     {[...mandate.members].sort((a, b) => (a.order || 0) - (b.order || 0)).map((member) => (
-                                        <Grid item xs={12} sm={6} md={4} lg={3} key={member.id}>
+                                        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)', md: '1 1 calc(33.333% - 20px)', lg: '1 1 calc(25% - 22.5px)' } }} key={member.id}>
                                             <Paper
                                                 elevation={0}
                                                 sx={{
@@ -457,9 +456,9 @@ export default function BureauManagement() {
                                                     </Tooltip>
                                                 </Box>
                                             </Paper>
-                                        </Grid>
+                                        </Box>
                                     ))}
-                                </Grid>
+                                </Box>
                             ) : (
                                 <Box sx={{ textAlign: 'center', py: 4 }}>
                                     <Typography variant="body2" color="text.secondary">Aucun membre enregistré pour ce mandat</Typography>
@@ -485,8 +484,8 @@ export default function BureauManagement() {
                         onChange={(e) => setMandateFormData({ ...mandateFormData, name: e.target.value })}
                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                     />
-                    <Grid container spacing={2} sx={{ mt: 1 }}>
-                        <Grid item xs={6}>
+                    <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
+                        <Box sx={{ flex: '1 1 50%' }}>
                             <TextField
                                 fullWidth
                                 label="Année de début"
@@ -495,8 +494,8 @@ export default function BureauManagement() {
                                 onChange={(e) => setMandateFormData({ ...mandateFormData, start_year: parseInt(e.target.value) })}
                                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                             />
-                        </Grid>
-                        <Grid item xs={6}>
+                        </Box>
+                        <Box sx={{ flex: '1 1 50%' }}>
                             <TextField
                                 fullWidth
                                 label="Année de fin"
@@ -505,8 +504,8 @@ export default function BureauManagement() {
                                 onChange={(e) => setMandateFormData({ ...mandateFormData, end_year: parseInt(e.target.value) })}
                                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                             />
-                        </Grid>
-                    </Grid>
+                        </Box>
+                    </Box>
                     <TextField
                         fullWidth
                         label="Slogan"
@@ -535,10 +534,10 @@ export default function BureauManagement() {
                     {isEditingMember ? `Modifier ${memberFormData.first_name}` : 'Ajouter un membre'}
                 </DialogTitle>
                 <DialogContent dividers sx={{ bgcolor: alpha(theme.palette.primary.main, 0.01) }}>
-                    <Grid container spacing={3}>
-                        <Grid item xs={12} sm={7}>
-                            <Grid container spacing={2}>
-                                <Grid item xs={6}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 3 }}>
+                        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 58.333%' } }}>
+                            <Box sx={{ display: 'flex', gap: 2 }}>
+                                <Box sx={{ flex: '1 1 50%' }}>
                                     <TextField
                                         fullWidth
                                         label="Prénom"
@@ -548,8 +547,8 @@ export default function BureauManagement() {
                                         onChange={(e) => setMemberFormData({ ...memberFormData, first_name: e.target.value })}
                                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                                     />
-                                </Grid>
-                                <Grid item xs={6}>
+                                </Box>
+                                <Box sx={{ flex: '1 1 50%' }}>
                                     <TextField
                                         fullWidth
                                         label="Nom"
@@ -559,8 +558,8 @@ export default function BureauManagement() {
                                         onChange={(e) => setMemberFormData({ ...memberFormData, last_name: e.target.value })}
                                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                                     />
-                                </Grid>
-                            </Grid>
+                                </Box>
+                            </Box>
                             <TextField
                                 fullWidth
                                 label="Rôle / Poste"
@@ -589,8 +588,8 @@ export default function BureauManagement() {
                                 onChange={(e) => setMemberFormData({ ...memberFormData, order: parseInt(e.target.value) || 0 })}
                                 helperText="Plus petit = en premier"
                             />
-                        </Grid>
-                        <Grid item xs={12} sm={5}>
+                        </Box>
+                        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 41.666%' } }}>
                             <Box sx={{ textAlign: 'center' }}>
                                 <Avatar
                                     src={memberPreview}
@@ -615,20 +614,20 @@ export default function BureauManagement() {
                                     </Button>
                                 </label>
                             </Box>
-                        </Grid>
-                        <Grid item xs={12}>
-                            <TextField
-                                fullWidth
-                                label="Biographie / Description"
-                                multiline
-                                rows={3}
-                                margin="dense"
-                                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
-                                value={memberFormData.bio}
-                                onChange={(e) => setMemberFormData({ ...memberFormData, bio: e.target.value })}
-                            />
-                        </Grid>
-                    </Grid>
+                        </Box>
+                    </Box>
+                    <Box sx={{ mt: 2 }}>
+                        <TextField
+                            fullWidth
+                            label="Biographie / Description"
+                            multiline
+                            rows={3}
+                            margin="dense"
+                            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
+                            value={memberFormData.bio}
+                            onChange={(e) => setMemberFormData({ ...memberFormData, bio: e.target.value })}
+                        />
+                    </Box>
                 </DialogContent>
                 <DialogActions sx={{ px: 3, py: 2 }}>
                     <Button onClick={() => setOpenMemberDialog(false)} sx={{ textTransform: 'none', fontWeight: 600 }}>Annuler</Button>
@@ -658,6 +657,6 @@ export default function BureauManagement() {
                     </Button>
                 </DialogActions>
             </Dialog>
-        </Box >
+        </Box>
     );
 }

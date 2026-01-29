@@ -21,7 +21,6 @@ import {
     CircularProgress,
     Alert,
     Avatar,
-    Grid,
     InputAdornment,
     alpha,
     useTheme,
@@ -342,8 +341,8 @@ export default function TrainingsManagement() {
                     {editTraining ? 'Modifier la formation' : 'Créer une nouvelle formation'}
                 </DialogTitle>
                 <DialogContent dividers sx={{ bgcolor: alpha(theme.palette.secondary.main, 0.01) }}>
-                    <Grid container spacing={3}>
-                        <Grid item xs={12} md={7}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3 }}>
+                        <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 58.333%' } }}>
                             <TextField
                                 fullWidth
                                 label="Titre de la formation"
@@ -370,8 +369,8 @@ export default function TrainingsManagement() {
                                 value={formData.duration}
                                 onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                             />
-                        </Grid>
-                        <Grid item xs={12} md={5}>
+                        </Box>
+                        <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 41.666%' } }}>
                             <Box sx={{ textAlign: 'center' }}>
                                 <Paper
                                     variant="outlined"
@@ -416,20 +415,20 @@ export default function TrainingsManagement() {
                                     </Button>
                                 </label>
                             </Box>
-                        </Grid>
-                        <Grid item xs={12}>
-                            <TextField
-                                fullWidth
-                                label="Description"
-                                multiline
-                                rows={4}
-                                required
-                                value={formData.description}
-                                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
-                            />
-                        </Grid>
-                    </Grid>
+                        </Box>
+                    </Box>
+                    <Box sx={{ mt: 3 }}>
+                        <TextField
+                            fullWidth
+                            label="Description"
+                            multiline
+                            rows={4}
+                            required
+                            value={formData.description}
+                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
+                        />
+                    </Box>
                 </DialogContent>
                 <DialogActions sx={{ px: 3, py: 2 }}>
                     <Button onClick={handleCloseDialog} sx={{ textTransform: 'none', fontWeight: 600 }}>Annuler</Button>

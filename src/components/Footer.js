@@ -4,7 +4,6 @@ import {
   Box,
   Container,
   Typography,
-  Grid,
   Button,
   TextField,
   IconButton,
@@ -68,8 +67,8 @@ export default function Footer() {
   };
 
   return (
-    <Box 
-      component="footer" 
+    <Box
+      component="footer"
       sx={{
         bgcolor: 'background.paper',
         borderTop: '1px solid',
@@ -77,24 +76,31 @@ export default function Footer() {
       }}
     >
       {/* Pré-footer avec newsletter */}
-      <Box 
-        sx={{ 
+      <Box
+        sx={{
           py: 6,
-          backgroundColor: theme.palette.mode === 'dark' ? 'rgba(208, 96, 14, 0.05)' : 'rgba(208, 96, 14, 0.03)', 
+          backgroundColor: theme.palette.mode === 'dark' ? 'rgba(208, 96, 14, 0.05)' : 'rgba(208, 96, 14, 0.03)',
         }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={4} alignItems="center">
-            <Grid item xs={12} md={6}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              alignItems: 'center',
+              gap: 4
+            }}
+          >
+            <Box sx={{ width: { xs: '100%', md: '50%' } }}>
               <Typography variant="h4" component="h2" sx={{ fontWeight: 700, mb: 2 }}>
                 Restez informé
               </Typography>
-              <Typography variant="body1" sx={{ color: 'text.secondary', mb: 3 }}>
-                Abonnez-vous à notre newsletter pour recevoir les dernières actualités, 
+              <Typography variant="body1" sx={{ color: 'text.secondary', mb: { xs: 3, md: 0 } }}>
+                Abonnez-vous à notre newsletter pour recevoir les dernières actualités,
                 événements et opportunités du Club GI.
               </Typography>
-            </Grid>
-            <Grid item xs={12} md={6}>
+            </Box>
+            <Box sx={{ width: { xs: '100%', md: '50%' } }}>
               <Box component="form" noValidate autoComplete="off" sx={{ display: 'flex', gap: 1 }}>
                 <TextField
                   fullWidth
@@ -112,7 +118,7 @@ export default function Footer() {
                   color="primary"
                   size="large"
                   endIcon={<ArrowForward />}
-                  sx={{ 
+                  sx={{
                     minWidth: { xs: 'auto', sm: '180px' },
                     px: { xs: 2, sm: 3 },
                     whiteSpace: 'nowrap',
@@ -121,19 +127,26 @@ export default function Footer() {
                   S'abonner
                 </Button>
               </Box>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
       {/* Contenu principal du footer */}
       <Container maxWidth="lg">
         <Box sx={{ py: 8 }}>
-          <Grid container spacing={4}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 4,
+              flexWrap: 'wrap'
+            }}
+          >
             {/* Logo et description */}
-            <Grid item xs={12} md={4}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(33.33% - 32px)' }, minWidth: { md: '300px' } }}>
               <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                <Box 
+                <Box
                   component="img"
                   src="/logo.png"
                   alt="Club GI Logo"
@@ -144,7 +157,7 @@ export default function Footer() {
                 </Typography>
               </Box>
               <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
-                Le Club de Génie Informatique de l'École Nationale Supérieure Polytechnique de Yaoundé est 
+                Le Club de Génie Informatique de l'École Nationale Supérieure Polytechnique de Yaoundé est
                 une association étudiante dédiée à l'innovation technologique et à l'excellence académique.
               </Typography>
               <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -169,10 +182,10 @@ export default function Footer() {
                   </IconButton>
                 ))}
               </Box>
-            </Grid>
-            
+            </Box>
+
             {/* Liens */}
-            <Grid item xs={12} sm={6} md={2}>
+            <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(16.66% - 32px)' }, minWidth: { md: '150px' } }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 3 }}>
                 Navigation
               </Typography>
@@ -196,9 +209,9 @@ export default function Footer() {
                   </Link>
                 ))}
               </Box>
-            </Grid>
-            
-            <Grid item xs={12} sm={6} md={2}>
+            </Box>
+
+            <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(16.66% - 32px)' }, minWidth: { md: '150px' } }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 3 }}>
                 Liens rapides
               </Typography>
@@ -222,10 +235,10 @@ export default function Footer() {
                   </Link>
                 ))}
               </Box>
-            </Grid>
-            
+            </Box>
+
             {/* Contact */}
-            <Grid item xs={12} md={4}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(33.33% - 32px)' }, minWidth: { md: '300px' } }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 3 }}>
                 Contact
               </Typography>
@@ -276,18 +289,18 @@ export default function Footer() {
                   </Link>
                 </Box>
               </Box>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Box>
-        
+
         <Divider />
-        
+
         {/* Copyright */}
-        <Box 
-          sx={{ 
-            py: 4, 
-            display: 'flex', 
-            flexDirection: { xs: 'column', sm: 'row' }, 
+        <Box
+          sx={{
+            py: 4,
+            display: 'flex',
+            flexDirection: { xs: 'column', sm: 'row' },
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: 2
@@ -296,7 +309,7 @@ export default function Footer() {
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             © {currentYear} Club GI ENSPY. Tous droits réservés.
           </Typography>
-          
+
           <Box sx={{ display: 'flex', gap: 3 }}>
             <Link href="/privacy" passHref>
               <Box
@@ -321,7 +334,7 @@ export default function Footer() {
               </Box>
             </Link>
           </Box>
-          
+
           <IconButton
             onClick={scrollToTop}
             aria-label="Retour en haut"

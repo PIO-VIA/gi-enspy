@@ -5,7 +5,6 @@ import {
   Box,
   Container,
   Typography,
-  Grid,
   Card,
   CardContent,
   CardMedia,
@@ -155,8 +154,8 @@ export default function ActivitiesPage() {
         />
 
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-          <Grid container spacing={4} justifyContent="center">
-            <Grid item xs={12} md={10} textAlign="center">
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 83.33%' }, textAlign: 'center' }}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -188,8 +187,8 @@ export default function ActivitiesPage() {
                   pour développer vos compétences et votre réseau.
                 </Typography>
               </motion.div>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -302,9 +301,9 @@ export default function ActivitiesPage() {
                 </Box>
 
                 {/* Liste des projets */}
-                <Grid container spacing={4}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   {filteredProjects.map((project, index) => (
-                    <Grid item xs={12} sm={6} md={4} key={project.id}>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={project.id}>
                       <motion.div
                         custom={index}
                         variants={cardVariants}
@@ -391,9 +390,9 @@ export default function ActivitiesPage() {
                           </CardContent>
                         </Card>
                       </motion.div>
-                    </Grid>
+                    </Box>
                   ))}
-                </Grid>
+                </Box>
 
                 {/* CTA pour soumission de projets */}
                 <Box
@@ -480,11 +479,11 @@ export default function ActivitiesPage() {
                   Formations à venir
                 </Typography>
 
-                <Grid container spacing={4} sx={{ mb: 6 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 6 }}>
                   {trainingsData
                     .filter(training => training.upcoming)
                     .map((training, index) => (
-                      <Grid item xs={12} md={6} key={training.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' } }} key={training.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -553,9 +552,9 @@ export default function ActivitiesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                </Grid>
+                </Box>
 
                 {/* Autres formations */}
                 <Typography
@@ -582,11 +581,11 @@ export default function ActivitiesPage() {
                   Formations continues
                 </Typography>
 
-                <Grid container spacing={4}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   {trainingsData
                     .filter(training => !training.upcoming)
                     .map((training, index) => (
-                      <Grid item xs={12} sm={6} md={4} key={training.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={training.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -649,9 +648,9 @@ export default function ActivitiesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                </Grid>
+                </Box>
 
                 {/* CTA pour demande de formations */}
                 <Box
@@ -738,11 +737,11 @@ export default function ActivitiesPage() {
                   Événements à venir
                 </Typography>
 
-                <Grid container spacing={4} sx={{ mb: 6 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 6 }}>
                   {eventsData
                     .filter(event => event.upcoming)
                     .map((event, index) => (
-                      <Grid item xs={12} md={6} key={event.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' } }} key={event.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -814,9 +813,9 @@ export default function ActivitiesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                </Grid>
+                </Box>
 
                 {/* Événements passés */}
                 <Typography
@@ -843,11 +842,11 @@ export default function ActivitiesPage() {
                   Événements passés
                 </Typography>
 
-                <Grid container spacing={4}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                   {eventsData
                     .filter(event => !event.upcoming)
                     .map((event, index) => (
-                      <Grid item xs={12} sm={6} md={4} key={event.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={event.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -919,9 +918,9 @@ export default function ActivitiesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                </Grid>
+                </Box>
 
                 {/* CTA pour inscription aux événements */}
                 <Box

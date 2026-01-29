@@ -5,7 +5,6 @@ import {
   Box,
   Container,
   Typography,
-  Grid,
   Avatar,
   Card,
   CardContent,
@@ -220,8 +219,8 @@ export default function AboutPage() {
         />
 
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-          <Grid container spacing={4} justifyContent="center">
-            <Grid item xs={12} md={10} textAlign="center">
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 83.33%' }, textAlign: 'center' }}>
               <MotionBox
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -253,8 +252,8 @@ export default function AboutPage() {
                   un espace d'innovation et d'excellence en informatique.
                 </Typography>
               </MotionBox>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -270,8 +269,8 @@ export default function AboutPage() {
         sx={{ py: { xs: 8, md: 10 }, bgcolor: 'background.default' }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={6} alignItems="center">
-            <Grid item xs={12} md={6}>
+          <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 6, alignItems: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 50%' } }}>
               <Typography
                 variant="h6"
                 component="p"
@@ -334,9 +333,9 @@ export default function AboutPage() {
                   </Typography>
                 </Box>
               </Box>
-            </Grid>
+            </Box>
 
-            <Grid item xs={12} md={6}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 50%' } }}>
               <Box
                 sx={{
                   position: 'relative',
@@ -368,8 +367,8 @@ export default function AboutPage() {
                   }}
                 />
               </Box>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -435,11 +434,9 @@ export default function AboutPage() {
               }}
             />
 
-            <Grid container spacing={4}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {achievements.map((item, index) => (
-                <Grid
-                  item
-                  xs={12}
+                <Box
                   key={index}
                   sx={{
                     position: 'relative'
@@ -529,9 +526,9 @@ export default function AboutPage() {
                       </Paper>
                     </Box>
                   </Box>
-                </Grid>
+                </Box>
               ))}
-            </Grid>
+            </Box>
           </Box>
         </Container>
       </Box>
@@ -548,8 +545,8 @@ export default function AboutPage() {
         sx={{ py: { xs: 8, md: 10 }, bgcolor: 'background.default' }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={6} alignItems="center">
-            <Grid item xs={12} md={5}>
+          <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 6, alignItems: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 41.66%' } }}>
               <Typography
                 variant="h6"
                 component="p"
@@ -589,15 +586,15 @@ export default function AboutPage() {
                   </ListItem>
                 ))}
               </List>
-            </Grid>
+            </Box>
 
-            <Grid item xs={12} md={7}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 58.33%' } }}>
               <Typography variant="h5" sx={{ fontWeight: 600, mb: 3, textAlign: { xs: 'left', md: 'center' } }}>
                 Nos Valeurs
               </Typography>
-              <Grid container spacing={3}>
+              <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3, flexWrap: 'wrap' }}>
                 {missionValues.values.map((value, index) => (
-                  <Grid item xs={12} md={4} key={index}>
+                  <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(33.33% - 16px)' } }} key={index}>
                     <Card
                       sx={{
                         height: '100%',
@@ -620,11 +617,11 @@ export default function AboutPage() {
                         </Typography>
                       </CardContent>
                     </Card>
-                  </Grid>
+                  </Box>
                 ))}
-              </Grid>
-            </Grid>
-          </Grid>
+              </Box>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -695,9 +692,9 @@ export default function AboutPage() {
             viewport={{ once: true, margin: "-100px" }}
             sx={{ mb: 8 }}
           >
-            <Grid container spacing={4} justifyContent="center">
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
               {currentTeamData.members.map((member, index) => (
-                <Grid item xs={12} sm={6} md={3} lg={3} key={index}>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(25% - 24px)', lg: '1 1 calc(25% - 24px)' } }} key={index}>
                   <MotionCard
                     variants={memberVariants}
                     sx={{
@@ -802,9 +799,9 @@ export default function AboutPage() {
                       </Typography>
                     </CardContent>
                   </MotionCard>
-                </Grid>
+                </Box>
               ))}
-            </Grid>
+            </Box>
           </Box>
         </Container>
       </Box>

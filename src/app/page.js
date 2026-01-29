@@ -6,7 +6,6 @@ import {
   Container,
   Typography,
   Button,
-  Grid,
   Card,
   CardContent,
   CardMedia,
@@ -183,8 +182,15 @@ export default function HomePage() {
         />
 
         <Container maxWidth="xl" sx={{ position: 'relative', zIndex: 1 }}>
-          <Grid container spacing={3} alignItems="center">
-            <Grid item xs={12} md={6} sx={{ order: { xs: 2, md: 1 } }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 3,
+              alignItems: 'center'
+            }}
+          >
+            <Box sx={{ order: { xs: 2, md: 1 }, flex: { xs: '1 1 100%', md: '1 1 50%' } }}>
               <MotionBox
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -287,9 +293,9 @@ export default function HomePage() {
                   </Button>
                 </MotionBox>
               </MotionBox>
-            </Grid>
+            </Box>
 
-            <Grid item xs={12} md={6} sx={{ order: { xs: 1, md: 2 }, mb: { xs: 4, md: 0 } }}>
+            <Box sx={{ order: { xs: 1, md: 2 }, mb: { xs: 4, md: 0 }, flex: { xs: '1 1 100%', md: '1 1 50%' } }}>
               <MotionBox
                 sx={{
                   display: 'flex',
@@ -354,8 +360,8 @@ export default function HomePage() {
                   </Typography>
                 </Paper>
               </MotionBox>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -369,8 +375,15 @@ export default function HomePage() {
         ref={(el) => (sectionsRef.current[0] = el)}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={4} alignItems="center">
-            <Grid item xs={12} md={5}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 4,
+              alignItems: 'center'
+            }}
+          >
+            <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 41.66%' } }}>
               <Typography
                 variant="h6"
                 component="p"
@@ -412,8 +425,8 @@ export default function HomePage() {
                   En savoir plus
                 </Button>
               </Box>
-            </Grid>
-            <Grid item xs={12} md={7}>
+            </Box>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 58.33%' } }}>
               <Box
                 sx={{
                   display: 'grid',
@@ -497,8 +510,8 @@ export default function HomePage() {
                   </CardContent>
                 </Card>
               </Box>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
@@ -544,9 +557,16 @@ export default function HomePage() {
             </Typography>
           </Box>
 
-          <Grid container spacing={4}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 4,
+              flexWrap: 'wrap'
+            }}
+          >
             {featuredProjects.map((project, index) => (
-              <Grid item xs={12} md={4} key={project.title}>
+              <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(33.33% - 21px)' } }} key={project.title}>
                 <MotionCard
                   sx={{
                     height: '100%',
@@ -586,9 +606,9 @@ export default function HomePage() {
                     </Button>
                   </CardContent>
                 </MotionCard>
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </Box>
 
           <Box sx={{ textAlign: 'center', mt: 5 }}>
             <Button
@@ -647,9 +667,16 @@ export default function HomePage() {
             </Typography>
           </Box>
 
-          <Grid container spacing={3}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 3,
+              flexWrap: 'wrap'
+            }}
+          >
             {features.map((feature, index) => (
-              <Grid item xs={12} sm={6} md={4} key={feature.title}>
+              <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)', md: '1 1 calc(33.33% - 16px)' } }} key={feature.title}>
                 <MotionCard
                   sx={{
                     p: 3,
@@ -680,9 +707,9 @@ export default function HomePage() {
                     {feature.description}
                   </Typography>
                 </MotionCard>
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box>
 
@@ -727,9 +754,16 @@ export default function HomePage() {
             </Typography>
           </Box>
 
-          <Grid container spacing={4}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 4,
+              flexWrap: 'wrap'
+            }}
+          >
             {upcomingEvents.map((event, index) => (
-              <Grid item xs={12} md={6} key={event.title}>
+              <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' } }} key={event.title}>
                 <MotionCard
                   sx={{
                     display: 'flex',
@@ -782,9 +816,9 @@ export default function HomePage() {
                     </Button>
                   </CardContent>
                 </MotionCard>
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </Box>
 
           <Box sx={{ textAlign: 'center', mt: 5 }}>
             <Button

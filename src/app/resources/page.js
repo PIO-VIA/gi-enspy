@@ -5,7 +5,6 @@ import {
   Box,
   Container,
   Typography,
-  Grid,
   Card,
   CardContent,
   CardMedia,
@@ -49,8 +48,8 @@ import Link from 'next/link';
 // Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 60 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: {
       duration: 0.6,
@@ -61,12 +60,12 @@ const fadeInUp = {
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: index => ({ 
-    opacity: 1, 
+  visible: index => ({
+    opacity: 1,
     y: 0,
     transition: {
-      delay: index * 0.1, 
-      duration: 0.5, 
+      delay: index * 0.1,
+      duration: 0.5,
       ease: "easeOut"
     }
   })
@@ -294,38 +293,38 @@ export default function ResourcesPage() {
   const [tabValue, setTabValue] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
-  
+
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
   };
-  
+
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
   };
-  
+
   const handleCategoryFilter = (category) => {
     setCategoryFilter(category);
   };
-  
+
   // Filtrage des données en fonction de la recherche et de la catégorie
   const getFilteredData = (data) => {
     return data.filter(item => {
-      const matchesSearch = searchTerm === '' || 
+      const matchesSearch = searchTerm === '' ||
         item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (item.author && item.author.toLowerCase().includes(searchTerm.toLowerCase()));
-      
-      const matchesCategory = categoryFilter === 'all' || 
+
+      const matchesCategory = categoryFilter === 'all' ||
         (item.category && item.category.toLowerCase() === categoryFilter.toLowerCase());
-      
+
       return matchesSearch && matchesCategory;
     });
   };
-  
+
   const filteredTutorials = getFilteredData(tutorialsData);
   const filteredLibrary = getFilteredData(libraryData);
   const filteredTools = getFilteredData(toolsData);
-  
+
   // Obtenir toutes les catégories uniques pour les filtres
   const getAllCategories = () => {
     const allData = [...tutorialsData, ...libraryData, ...toolsData];
@@ -350,7 +349,7 @@ export default function ResourcesPage() {
     };
 
     const observer = new IntersectionObserver(handleIntersect, observerOptions);
-    
+
     document.querySelectorAll('.scroll-trigger').forEach(el => {
       observer.observe(el);
     });
@@ -390,7 +389,7 @@ export default function ResourcesPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Box
           sx={{
             position: 'absolute',
@@ -405,8 +404,8 @@ export default function ResourcesPage() {
         />
 
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-          <Grid container spacing={4} justifyContent="center">
-            <Grid item xs={12} md={10} textAlign="center">
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 83.33%' }, textAlign: 'center' }}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -438,15 +437,15 @@ export default function ResourcesPage() {
                   vos compétences en informatique.
                 </Typography>
               </motion.div>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
       {/* Barre de recherche et filtres */}
       <Container maxWidth="lg" sx={{ mt: 6, mb: 4 }}>
-        <Grid container spacing={3} alignItems="center">
-          <Grid item xs={12} md={6}>
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3, alignItems: 'center' }}>
+          <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 50%' } }}>
             <TextField
               fullWidth
               placeholder="Rechercher une ressource..."
@@ -461,11 +460,11 @@ export default function ResourcesPage() {
                 ),
               }}
             />
-          </Grid>
-          <Grid item xs={12} md={6}>
-            <Box 
-              sx={{ 
-                display: 'flex', 
+          </Box>
+          <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 50%' } }}>
+            <Box
+              sx={{
+                display: 'flex',
                 flexWrap: 'wrap',
                 gap: 1
               }}
@@ -477,7 +476,7 @@ export default function ResourcesPage() {
                   color="primary"
                   size="small"
                   onClick={() => handleCategoryFilter(category)}
-                  sx={{ 
+                  sx={{
                     textTransform: 'capitalize',
                     mb: 1
                   }}
@@ -486,21 +485,21 @@ export default function ResourcesPage() {
                 </Button>
               ))}
             </Box>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       </Container>
 
       {/* Tabs de navigation */}
-      <Box 
-        sx={{ 
-          bgcolor: 'background.paper', 
-          position: 'sticky', 
-          top: 70, 
+      <Box
+        sx={{
+          bgcolor: 'background.paper',
+          position: 'sticky',
+          top: 70,
           zIndex: 10,
-          borderBottom: 1, 
+          borderBottom: 1,
           borderColor: 'divider',
-          boxShadow: theme.palette.mode === 'light' 
-            ? '0 2px 10px rgba(0, 0, 0, 0.05)' 
+          boxShadow: theme.palette.mode === 'light'
+            ? '0 2px 10px rgba(0, 0, 0, 0.05)'
             : '0 2px 10px rgba(0, 0, 0, 0.2)',
         }}
       >
@@ -519,19 +518,19 @@ export default function ResourcesPage() {
               }
             }}
           >
-            <Tab 
-              label="Tutoriels" 
-              icon={<MenuBook />} 
+            <Tab
+              label="Tutoriels"
+              icon={<MenuBook />}
               iconPosition="start"
             />
-            <Tab 
-              label="Bibliothèque" 
-              icon={<Book />} 
+            <Tab
+              label="Bibliothèque"
+              icon={<Book />}
               iconPosition="start"
             />
-            <Tab 
-              label="Outils" 
-              icon={<DevicesOther />} 
+            <Tab
+              label="Outils"
+              icon={<DevicesOther />}
               iconPosition="start"
             />
           </Tabs>
@@ -571,17 +570,17 @@ export default function ResourcesPage() {
                 </Box>
 
                 {filteredTutorials.length > 0 ? (
-                  <Grid container spacing={4}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {filteredTutorials.map((tutorial, index) => (
-                      <Grid item xs={12} md={6} key={tutorial.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' } }} key={tutorial.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               display: 'flex',
                               flexDirection: { xs: 'column', sm: 'row' },
                               height: '100%',
@@ -601,33 +600,33 @@ export default function ResourcesPage() {
                             />
                             <CardContent sx={{ flex: '1 0 auto', p: 3 }}>
                               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
-                                <Chip 
-                                  label={tutorial.category} 
+                                <Chip
+                                  label={tutorial.category}
                                   size="small"
                                   color="primary"
                                   sx={{ fontWeight: 600 }}
                                 />
-                                <Chip 
-                                  label={tutorial.level} 
+                                <Chip
+                                  label={tutorial.level}
                                   size="small"
                                   variant="outlined"
                                   sx={{ fontWeight: 500 }}
                                 />
                               </Box>
-                              
+
                               <Typography variant="h5" component="h3" gutterBottom sx={{ fontWeight: 600 }}>
                                 {tutorial.title}
                               </Typography>
-                              
+
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {tutorial.description}
                               </Typography>
-                              
+
                               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 2 }}>
                                 <Typography variant="caption" color="text.secondary">
                                   {tutorial.author} • {tutorial.date}
                                 </Typography>
-                                
+
                                 <Button
                                   component={Link}
                                   href={tutorial.link}
@@ -641,9 +640,9 @@ export default function ResourcesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                  </Grid>
+                  </Box>
                 ) : (
                   <Box sx={{ textAlign: 'center', py: 8 }}>
                     <Typography variant="h6" color="text.secondary">
@@ -651,7 +650,7 @@ export default function ResourcesPage() {
                     </Typography>
                   </Box>
                 )}
-                
+
                 {/* CTA pour demander de nouveaux tutoriels */}
                 <Box
                   sx={{
@@ -713,17 +712,17 @@ export default function ResourcesPage() {
                 </Box>
 
                 {filteredLibrary.length > 0 ? (
-                  <Grid container spacing={4}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {filteredLibrary.map((item, index) => (
-                      <Grid item xs={12} sm={6} md={4} key={item.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={item.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               height: '100%',
                               display: 'flex',
                               flexDirection: 'column',
@@ -745,28 +744,28 @@ export default function ResourcesPage() {
                             />
                             <CardContent sx={{ flexGrow: 1, p: 3 }}>
                               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
-                                <Chip 
-                                  label={item.category} 
+                                <Chip
+                                  label={item.category}
                                   size="small"
                                   color="primary"
                                   sx={{ fontWeight: 600 }}
                                 />
-                                <Chip 
-                                  label={item.type} 
+                                <Chip
+                                  label={item.type}
                                   size="small"
                                   variant="outlined"
                                   sx={{ fontWeight: 500 }}
                                 />
                               </Box>
-                              
+
                               <Typography variant="h5" component="h3" gutterBottom sx={{ fontWeight: 600 }}>
                                 {item.title}
                               </Typography>
-                              
+
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {item.description}
                               </Typography>
-                              
+
                               <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 2 }}>
                                 <Typography variant="body2" color="text.secondary">
                                   <strong>Auteur:</strong> {item.author}
@@ -775,7 +774,7 @@ export default function ResourcesPage() {
                                   <strong>Année:</strong> {item.year}
                                 </Typography>
                               </Box>
-                              
+
                               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 'auto' }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
                                   <Description sx={{ fontSize: 16, mr: 0.5, color: 'primary.main' }} />
@@ -783,7 +782,7 @@ export default function ResourcesPage() {
                                     {item.format} • {item.size}
                                   </Typography>
                                 </Box>
-                                
+
                                 <Button
                                   component={Link}
                                   href={item.link}
@@ -797,9 +796,9 @@ export default function ResourcesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                  </Grid>
+                  </Box>
                 ) : (
                   <Box sx={{ textAlign: 'center', py: 8 }}>
                     <Typography variant="h6" color="text.secondary">
@@ -807,7 +806,7 @@ export default function ResourcesPage() {
                     </Typography>
                   </Box>
                 )}
-                
+
                 {/* Ressources externes recommandées */}
                 <Box sx={{ mt: 8 }}>
                   <Typography
@@ -833,8 +832,8 @@ export default function ResourcesPage() {
                   >
                     Ressources externes recommandées
                   </Typography>
-                  
-                  <Grid container spacing={3}>
+
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
                     {[
                       {
                         title: "Cours CS50 de Harvard",
@@ -857,9 +856,9 @@ export default function ResourcesPage() {
                         link: "https://openclassrooms.com/"
                       }
                     ].map((resource, index) => (
-                      <Grid item xs={12} sm={6} key={index}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)' } }} key={index}>
                         <Paper
-                          sx={{ 
+                          sx={{
                             p: 3,
                             height: '100%',
                             display: 'flex',
@@ -892,9 +891,9 @@ export default function ResourcesPage() {
                             Accéder
                           </Button>
                         </Paper>
-                      </Grid>
+                      </Box>
                     ))}
-                  </Grid>
+                  </Box>
                 </Box>
               </motion.div>
             )}
@@ -930,17 +929,17 @@ export default function ResourcesPage() {
                 </Box>
 
                 {filteredTools.length > 0 ? (
-                  <Grid container spacing={4}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {filteredTools.map((tool, index) => (
-                      <Grid item xs={12} sm={6} md={4} key={tool.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={tool.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
                           initial="hidden"
                           animate="visible"
                         >
-                          <Card 
-                            sx={{ 
+                          <Card
+                            sx={{
                               height: '100%',
                               display: 'flex',
                               flexDirection: 'column',
@@ -962,28 +961,28 @@ export default function ResourcesPage() {
                             />
                             <CardContent sx={{ flexGrow: 1, p: 3 }}>
                               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
-                                <Chip 
-                                  label={tool.category} 
+                                <Chip
+                                  label={tool.category}
                                   size="small"
                                   color="primary"
                                   sx={{ fontWeight: 600 }}
                                 />
-                                <Chip 
-                                  label={tool.type} 
+                                <Chip
+                                  label={tool.type}
                                   size="small"
                                   variant="outlined"
                                   sx={{ fontWeight: 500 }}
                                 />
                               </Box>
-                              
+
                               <Typography variant="h5" component="h3" gutterBottom sx={{ fontWeight: 600 }}>
                                 {tool.title}
                               </Typography>
-                              
+
                               <Typography variant="body2" color="text.secondary" paragraph>
                                 {tool.description}
                               </Typography>
-                              
+
                               <Box sx={{ mt: 'auto' }}>
                                 {tool.format && tool.size && (
                                   <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
@@ -993,7 +992,7 @@ export default function ResourcesPage() {
                                     </Typography>
                                   </Box>
                                 )}
-                                
+
                                 <Button
                                   component={tool.link.startsWith('http') ? 'a' : Link}
                                   href={tool.link}
@@ -1009,9 +1008,9 @@ export default function ResourcesPage() {
                             </CardContent>
                           </Card>
                         </motion.div>
-                      </Grid>
+                      </Box>
                     ))}
-                  </Grid>
+                  </Box>
                 ) : (
                   <Box sx={{ textAlign: 'center', py: 8 }}>
                     <Typography variant="h6" color="text.secondary">
@@ -1019,7 +1018,7 @@ export default function ResourcesPage() {
                     </Typography>
                   </Box>
                 )}
-                
+
                 {/* FAQ */}
                 <Box sx={{ mt: 8 }}>
                   <Typography
@@ -1045,7 +1044,7 @@ export default function ResourcesPage() {
                   >
                     Questions fréquentes
                   </Typography>
-                  
+
                   <Box sx={{ mb: 6 }}>
                     {[
                       {
@@ -1089,7 +1088,7 @@ export default function ResourcesPage() {
                       >
                         <AccordionSummary
                           expandIcon={<ExpandMore />}
-                          sx={{ 
+                          sx={{
                             '& .MuiAccordionSummary-content': {
                               my: 1.5,
                             }
@@ -1137,7 +1136,7 @@ export default function ResourcesPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Box
           sx={{
             position: 'absolute',
@@ -1150,7 +1149,7 @@ export default function ResourcesPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Container maxWidth="md" sx={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <Typography variant="h3" component="h2" sx={{ fontWeight: 700, mb: 3 }}>
             Vous avez des ressources à partager ?

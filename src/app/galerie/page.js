@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from 'react';
-import { Container, Typography, Box, Grid, Card, CardMedia, CardContent, CardActions, Button, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
+import { Container, Typography, Box, Card, CardMedia, CardContent, CardActions, Button, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 
 // Ceci est un exemple de données. Dans une application réelle, ces données proviendraient d'une API ou d'une base de données.
 const galleryItems = [
@@ -34,9 +34,9 @@ const GalleryPage = () => {
                     Explorez les moments précieux de notre histoire familiale
                 </Typography>
 
-                <Grid container spacing={4}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {galleryItems.map((item) => (
-                        <Grid item xs={12} sm={6} md={4} key={item.id}>
+                        <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }} key={item.id}>
                             <Card>
                                 <CardMedia
                                     component="img"
@@ -53,9 +53,9 @@ const GalleryPage = () => {
                                     <Button size="small" onClick={() => handleClickOpen(item)}>Voir plus</Button>
                                 </CardActions>
                             </Card>
-                        </Grid>
+                        </Box>
                     ))}
-                </Grid>
+                </Box>
             </Box>
 
             <Dialog onClose={handleClose} open={open}>

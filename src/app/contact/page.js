@@ -5,7 +5,6 @@ import {
   Box,
   Container,
   Typography,
-  Grid,
   TextField,
   Button,
   Paper,
@@ -41,8 +40,8 @@ import { motion } from 'framer-motion';
 // Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 60 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: {
       duration: 0.6,
@@ -52,29 +51,29 @@ const fadeInUp = {
 };
 
 const contactInfo = [
-  { 
-    icon: <Email fontSize="large" color="primary" />, 
-    title: "Email", 
+  {
+    icon: <Email fontSize="large" color="primary" />,
+    title: "Email",
     content: "clubinfoenspy@gmail.com",
-    link: "mailto:clubinfoenspy@gmail.com" 
+    link: "mailto:clubinfoenspy@gmail.com"
   },
-  { 
-    icon: <Phone fontSize="large" color="primary" />, 
-    title: "Téléphone", 
+  {
+    icon: <Phone fontSize="large" color="primary" />,
+    title: "Téléphone",
     content: "+237 683 86 24 42",
-    link: "tel:+237683862442" 
+    link: "tel:+237683862442"
   },
-  { 
-    icon: <LocationOn fontSize="large" color="primary" />, 
-    title: "Adresse", 
+  {
+    icon: <LocationOn fontSize="large" color="primary" />,
+    title: "Adresse",
     content: "École Nationale Supérieure Polytechnique de Yaoundé, BP 8390, Yaoundé, Cameroun",
-    link: "https://maps.google.com/?q=École+Nationale+Supérieure+Polytechnique+de+Yaoundé" 
+    link: "https://maps.google.com/?q=École+Nationale+Supérieure+Polytechnique+de+Yaoundé"
   },
-  { 
-    icon: <School fontSize="large" color="primary" />, 
-    title: "Campus", 
+  {
+    icon: <School fontSize="large" color="primary" />,
+    title: "Campus",
     content: "Campus principal, Bâtiment A, Niveau 2, Salle 205",
-    link: null 
+    link: null
   }
 ];
 
@@ -88,7 +87,7 @@ const socialLinks = [
 
 export default function ContactPage() {
   const theme = useTheme();
-  
+
   // État du formulaire
   const [formData, setFormData] = useState({
     firstName: '',
@@ -100,14 +99,14 @@ export default function ContactPage() {
     contactType: 'general',
     status: 'student',
   });
-  
+
   // État pour les messages de succès/erreur
   const [snackbar, setSnackbar] = useState({
     open: false,
     message: '',
     severity: 'success'
   });
-  
+
   // Gestion des changements dans le formulaire
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -116,20 +115,20 @@ export default function ContactPage() {
       [name]: value
     }));
   };
-  
+
   // Soumission du formulaire
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(formData);
     // Ici, vous ajouteriez la logique pour envoyer le formulaire à votre backend
-    
+
     // Message de succès (simulation)
     setSnackbar({
       open: true,
       message: 'Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.',
       severity: 'success'
     });
-    
+
     // Réinitialiser le formulaire
     setFormData({
       firstName: '',
@@ -142,7 +141,7 @@ export default function ContactPage() {
       status: 'student',
     });
   };
-  
+
   // Fermeture du snackbar
   const handleCloseSnackbar = () => {
     setSnackbar(prev => ({
@@ -179,7 +178,7 @@ export default function ContactPage() {
             zIndex: 0,
           }}
         />
-        
+
         <Box
           sx={{
             position: 'absolute',
@@ -194,8 +193,8 @@ export default function ContactPage() {
         />
 
         <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-          <Grid container spacing={4} justifyContent="center">
-            <Grid item xs={12} md={10} textAlign="center">
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 83.33%' }, textAlign: 'center' }}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -227,25 +226,25 @@ export default function ContactPage() {
                   Nous sommes là pour vous aider.
                 </Typography>
               </motion.div>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
       {/* Contenu principal */}
       <Container maxWidth="lg" sx={{ py: { xs: 8, md: 10 } }}>
-        <Grid container spacing={6}>
+        <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 6 }}>
           {/* Formulaire de contact */}
-          <Grid item xs={12} md={8}>
+          <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 66.66%' } }}>
             <motion.div
               variants={fadeInUp}
               initial="hidden"
               animate="visible"
             >
-              <Paper 
-                elevation={0} 
-                sx={{ 
-                  p: { xs: 3, sm: 5 }, 
+              <Paper
+                elevation={0}
+                sx={{
+                  p: { xs: 3, sm: 5 },
                   borderRadius: 2,
                   border: '1px solid',
                   borderColor: theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
@@ -257,11 +256,11 @@ export default function ContactPage() {
                 <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
                   Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais.
                 </Typography>
-                
+
                 <Box component="form" onSubmit={handleSubmit} noValidate>
-                  <Grid container spacing={3}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                     {/* Type de contact */}
-                    <Grid item xs={12}>
+                    <Box>
                       <FormControl component="fieldset">
                         <FormLabel component="legend" sx={{ mb: 1, fontWeight: 500 }}>
                           Comment pouvons-nous vous aider ?
@@ -272,156 +271,159 @@ export default function ContactPage() {
                           value={formData.contactType}
                           onChange={handleChange}
                         >
-                          <FormControlLabel 
-                            value="general" 
-                            control={<Radio />} 
-                            label="Renseignement général" 
+                          <FormControlLabel
+                            value="general"
+                            control={<Radio />}
+                            label="Renseignement général"
                           />
-                          <FormControlLabel 
-                            value="membership" 
-                            control={<Radio />} 
-                            label="Adhésion au club" 
+                          <FormControlLabel
+                            value="membership"
+                            control={<Radio />}
+                            label="Adhésion au club"
                           />
-                          <FormControlLabel 
-                            value="partnership" 
-                            control={<Radio />} 
-                            label="Partenariat" 
+                          <FormControlLabel
+                            value="partnership"
+                            control={<Radio />}
+                            label="Partenariat"
                           />
-                          <FormControlLabel 
-                            value="other" 
-                            control={<Radio />} 
-                            label="Autre" 
+                          <FormControlLabel
+                            value="other"
+                            control={<Radio />}
+                            label="Autre"
                           />
                         </RadioGroup>
                       </FormControl>
-                    </Grid>
-                    
+                    </Box>
+
                     {/* Nom et Prénom */}
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        required
-                        fullWidth
-                        label="Prénom"
-                        name="firstName"
-                        value={formData.firstName}
-                        onChange={handleChange}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        required
-                        fullWidth
-                        label="Nom"
-                        name="lastName"
-                        value={formData.lastName}
-                        onChange={handleChange}
-                      />
-                    </Grid>
-                    
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 3 }}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 50%' } }}>
+                        <TextField
+                          required
+                          fullWidth
+                          label="Prénom"
+                          name="firstName"
+                          value={formData.firstName}
+                          onChange={handleChange}
+                        />
+                      </Box>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 50%' } }}>
+                        <TextField
+                          required
+                          fullWidth
+                          label="Nom"
+                          name="lastName"
+                          value={formData.lastName}
+                          onChange={handleChange}
+                        />
+                      </Box>
+                    </Box>
+
                     {/* Email et Téléphone */}
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        required
-                        fullWidth
-                        label="Email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        InputProps={{
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <Email fontSize="small" />
-                            </InputAdornment>
-                          ),
-                        }}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <TextField
-                        fullWidth
-                        label="Téléphone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        InputProps={{
-                          startAdornment: (
-                            <InputAdornment position="start">
-                              <Phone fontSize="small" />
-                            </InputAdornment>
-                          ),
-                        }}
-                      />
-                    </Grid>
-                    
-                    {/* Statut */}
-                    <Grid item xs={12}>
-                      <TextField
-                        select
-                        fullWidth
-                        label="Votre statut"
-                        name="status"
-                        value={formData.status}
-                        onChange={handleChange}
-                      >
-                        <MenuItem value="student">Étudiant à l'ENSPY</MenuItem>
-                        <MenuItem value="external_student">Étudiant (autre établissement)</MenuItem>
-                        <MenuItem value="alumni">Ancien élève</MenuItem>
-                        <MenuItem value="professional">Professionnel</MenuItem>
-                        <MenuItem value="other">Autre</MenuItem>
-                      </TextField>
-                    </Grid>
-                    
-                    {/* Sujet et Message */}
-                    <Grid item xs={12}>
-                      <TextField
-                        required
-                        fullWidth
-                        label="Sujet"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <TextField
-                        required
-                        fullWidth
-                        multiline
-                        rows={6}
-                        label="Message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                      />
-                    </Grid>
-                    
-                    {/* Bouton d'envoi */}
-                    <Grid item xs={12}>
-                      <Button
-                        type="submit"
-                        variant="contained"
-                        color="primary"
-                        size="large"
-                        startIcon={<Send />}
-                        sx={{ 
-                          px: 4, 
-                          py: 1.2, 
-                          fontWeight: 600,
-                          mt: 2
-                        }}
-                      >
-                        Envoyer le message
-                      </Button>
-                    </Grid>
-                  </Grid>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 3 }}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 50%' } }}>
+                        <TextField
+                          required
+                          fullWidth
+                          label="Email"
+                          name="email"
+                          type="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          InputProps={{
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <Email fontSize="small" />
+                              </InputAdornment>
+                            ),
+                          }}
+                        />
+                      </Box>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 50%' } }}>
+                        <TextField
+                          fullWidth
+                          label="Téléphone"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          InputProps={{
+                            startAdornment: (
+                              <InputAdornment position="start">
+                                <Phone fontSize="small" />
+                              </InputAdornment>
+                            ),
+                          }}
+                        />
+                      </Box>
+                    </Box>
+                  </Box>
+
+                  {/* Statut */}
+                  <Box>
+                    <TextField
+                      select
+                      fullWidth
+                      label="Votre statut"
+                      name="status"
+                      value={formData.status}
+                      onChange={handleChange}
+                    >
+                      <MenuItem value="student">Étudiant à l'ENSPY</MenuItem>
+                      <MenuItem value="external_student">Étudiant (autre établissement)</MenuItem>
+                      <MenuItem value="alumni">Ancien élève</MenuItem>
+                      <MenuItem value="professional">Professionnel</MenuItem>
+                      <MenuItem value="other">Autre</MenuItem>
+                    </TextField>
+                  </Box>
+
+                  {/* Sujet et Message */}
+                  <Box>
+                    <TextField
+                      required
+                      fullWidth
+                      label="Sujet"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                    />
+                  </Box>
+                  <Box>
+                    <TextField
+                      required
+                      fullWidth
+                      multiline
+                      rows={6}
+                      label="Message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                    />
+                  </Box>
+
+                  <Box>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="primary"
+                      size="large"
+                      startIcon={<Send />}
+                      sx={{
+                        px: 4,
+                        py: 1.2,
+                        fontWeight: 600,
+                        mt: 2
+                      }}
+                    >
+                      Envoyer le message
+                    </Button>
+                  </Box>
                 </Box>
               </Paper>
             </motion.div>
-          </Grid>
-          
+          </Box>
+
           {/* Informations de contact */}
-          <Grid item xs={12} md={4}>
+          <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 33.33%' } }}>
             <motion.div
               variants={fadeInUp}
               initial="hidden"
@@ -432,12 +434,12 @@ export default function ContactPage() {
                 <Typography variant="h4" component="h2" sx={{ fontWeight: 700, mb: 3 }}>
                   Coordonnées
                 </Typography>
-                
+
                 <Box sx={{ mb: 4 }}>
                   {contactInfo.map((info, index) => (
-                    <Card 
-                      key={index} 
-                      sx={{ 
+                    <Card
+                      key={index}
+                      sx={{
                         mb: 2,
                         boxShadow: 'none',
                         border: '1px solid',
@@ -472,16 +474,16 @@ export default function ContactPage() {
                     </Card>
                   ))}
                 </Box>
-                
+
                 <Divider sx={{ my: 4 }} />
-                
+
                 {/* Réseaux sociaux */}
                 <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
                   Suivez-nous
                 </Typography>
-                <Box 
-                  sx={{ 
-                    display: 'flex', 
+                <Box
+                  sx={{
+                    display: 'flex',
                     gap: 2,
                     flexWrap: 'wrap'
                   }}
@@ -495,7 +497,7 @@ export default function ContactPage() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      sx={{ 
+                      sx={{
                         mb: 1,
                         borderRadius: 2,
                         textTransform: 'none'
@@ -505,9 +507,9 @@ export default function ContactPage() {
                     </Button>
                   ))}
                 </Box>
-                
+
                 <Divider sx={{ my: 4 }} />
-                
+
                 {/* Heures d'ouverture */}
                 <Typography variant="h6" sx={{ fontWeight: 600, mb: 2 }}>
                   Heures d'ouverture
@@ -530,10 +532,10 @@ export default function ContactPage() {
                 </Box>
               </Box>
             </motion.div>
-          </Grid>
-        </Grid>
+          </Box>
+        </Box>
       </Container>
-      
+
       {/* Google Maps embed (à remplacer par les coordonnées exactes de l'ENSPY) */}
       <Box sx={{ height: '450px', width: '100%', mt: 2 }}>
         <iframe
@@ -547,7 +549,7 @@ export default function ContactPage() {
           title="Carte de l'ENSPY"
         ></iframe>
       </Box>
-      
+
       {/* Snackbar pour les messages de succès/erreur */}
       <Snackbar
         open={snackbar.open}
@@ -555,9 +557,9 @@ export default function ContactPage() {
         onClose={handleCloseSnackbar}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
       >
-        <Alert 
-          onClose={handleCloseSnackbar} 
-          severity={snackbar.severity} 
+        <Alert
+          onClose={handleCloseSnackbar}
+          severity={snackbar.severity}
           variant="filled"
           sx={{ width: '100%' }}
         >

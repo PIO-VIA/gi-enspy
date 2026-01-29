@@ -22,7 +22,6 @@ import {
     CircularProgress,
     Alert,
     Avatar,
-    Grid,
     alpha,
     useTheme,
     Tooltip,
@@ -286,8 +285,8 @@ export default function AdminsManagement() {
                 <DialogTitle sx={{ fontWeight: 800 }}>Créer un administrateur</DialogTitle>
                 <form onSubmit={handleSubmit}>
                     <DialogContent dividers>
-                        <Grid container spacing={2}>
-                            <Grid item xs={12}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                            <Box>
                                 <TextField
                                     fullWidth
                                     label="Nom complet"
@@ -296,8 +295,8 @@ export default function AdminsManagement() {
                                     onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
                                     InputProps={{ startAdornment: <BadgeIcon sx={{ color: 'action.active', mr: 1 }} /> }}
                                 />
-                            </Grid>
-                            <Grid item xs={12}>
+                            </Box>
+                            <Box>
                                 <TextField
                                     fullWidth
                                     label="Email"
@@ -307,8 +306,8 @@ export default function AdminsManagement() {
                                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                     InputProps={{ startAdornment: <Email sx={{ color: 'action.active', mr: 1 }} /> }}
                                 />
-                            </Grid>
-                            <Grid item xs={12}>
+                            </Box>
+                            <Box>
                                 <TextField
                                     fullWidth
                                     label="Mot de passe"
@@ -318,8 +317,8 @@ export default function AdminsManagement() {
                                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                                     InputProps={{ startAdornment: <Lock sx={{ color: 'action.active', mr: 1 }} /> }}
                                 />
-                            </Grid>
-                            <Grid item xs={12}>
+                            </Box>
+                            <Box>
                                 <TextField
                                     select
                                     fullWidth
@@ -331,8 +330,8 @@ export default function AdminsManagement() {
                                     <MenuItem value="ADMIN">Administrateur</MenuItem>
                                     <MenuItem value="SUPER_ADMIN">Super Administrateur</MenuItem>
                                 </TextField>
-                            </Grid>
-                        </Grid>
+                            </Box>
+                        </Box>
                     </DialogContent>
                     <DialogActions sx={{ p: 2 }}>
                         <Button onClick={handleCloseDialog}>Annuler</Button>

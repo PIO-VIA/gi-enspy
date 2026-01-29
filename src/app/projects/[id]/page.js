@@ -5,7 +5,6 @@ import {
     Box,
     Container,
     Typography,
-    Grid,
     Button,
     Chip,
     Paper,
@@ -116,8 +115,8 @@ export default function ProjectDetailsPage() {
                             <Typography sx={{ color: 'white' }}>{project.title}</Typography>
                         </Breadcrumbs>
 
-                        <Grid container spacing={4} alignItems="center">
-                            <Grid item xs={12} md={8}>
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
+                            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 66.66%' } }}>
                                 <Chip
                                     label={project.category}
                                     sx={{
@@ -138,16 +137,16 @@ export default function ProjectDetailsPage() {
                                         </Typography>
                                     </Box>
                                 </Box>
-                            </Grid>
-                        </Grid>
+                            </Box>
+                        </Box>
                     </motion.div>
                 </Container>
             </Box>
 
             {/* Content Section */}
             <Container maxWidth="lg" sx={{ mt: -6, position: 'relative', zIndex: 1 }}>
-                <Grid container spacing={4}>
-                    <Grid item xs={12} md={8}>
+                <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 4 }}>
+                    <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 66.66%' } }}>
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -182,9 +181,9 @@ export default function ProjectDetailsPage() {
                                 </Box>
                             </Paper>
                         </motion.div>
-                    </Grid>
+                    </Box>
 
-                    <Grid item xs={12} md={4}>
+                    <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 33.33%' } }}>
                         <motion.div
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -229,8 +228,8 @@ export default function ProjectDetailsPage() {
                                 </Button>
                             </Paper>
                         </motion.div>
-                    </Grid>
-                </Grid>
+                    </Box>
+                </Box>
             </Container>
         </Box>
     );

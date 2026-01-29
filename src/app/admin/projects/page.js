@@ -22,7 +22,6 @@ import {
   CircularProgress,
   Alert,
   Avatar,
-  Grid,
   InputAdornment,
   alpha,
   useTheme,
@@ -283,8 +282,8 @@ export default function ProjectsManagement() {
 
         {/* Search and Filters */}
         <Paper sx={{ p: 2, borderRadius: 2, bgcolor: 'white', boxShadow: '0 2px 12px rgba(0,0,0,0.08)' }}>
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={12} md={5}>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center' }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(41.666% - 8px)' } }}>
               <TextField
                 fullWidth
                 size="small"
@@ -304,8 +303,8 @@ export default function ProjectsManagement() {
                   }
                 }}
               />
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            </Box>
+            <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 8px)', md: '1 1 calc(25% - 8px)' } }}>
               <TextField
                 select
                 fullWidth
@@ -324,8 +323,8 @@ export default function ProjectsManagement() {
                   <MenuItem key={cat} value={cat}>{cat}</MenuItem>
                 ))}
               </TextField>
-            </Grid>
-            <Grid item xs={12} sm={6} md={3}>
+            </Box>
+            <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 8px)', md: '1 1 calc(25% - 8px)' } }}>
               <TextField
                 select
                 fullWidth
@@ -344,13 +343,13 @@ export default function ProjectsManagement() {
                   <MenuItem key={stat} value={stat}>{stat}</MenuItem>
                 ))}
               </TextField>
-            </Grid>
-            <Grid item xs={12} md={1}>
+            </Box>
+            <Box sx={{ flex: { xs: 'auto' }, display: 'flex', justifyContent: 'center' }}>
               <Badge badgeContent={filteredProjects.length} color="primary" max={999}>
                 <FilterList />
               </Badge>
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Paper>
       </Box>
 
@@ -488,8 +487,8 @@ export default function ProjectsManagement() {
           {editProject ? 'Modifier le projet' : 'Créer un nouveau projet'}
         </DialogTitle>
         <DialogContent dividers sx={{ bgcolor: alpha(theme.palette.primary.main, 0.02) }}>
-          <Grid container spacing={3}>
-            <Grid item xs={12} md={7}>
+          <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3 }}>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 58.333%' } }}>
               <TextField
                 fullWidth
                 label="Titre du projet"
@@ -504,8 +503,8 @@ export default function ProjectsManagement() {
                   }
                 }}
               />
-              <Grid container spacing={2} sx={{ mt: 1 }}>
-                <Grid item xs={6}>
+              <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
+                <Box sx={{ flex: '1 1 50%' }}>
                   <TextField
                     select
                     fullWidth
@@ -523,8 +522,8 @@ export default function ProjectsManagement() {
                       <MenuItem key={cat} value={cat}>{cat}</MenuItem>
                     ))}
                   </TextField>
-                </Grid>
-                <Grid item xs={6}>
+                </Box>
+                <Box sx={{ flex: '1 1 50%' }}>
                   <TextField
                     select
                     fullWidth
@@ -542,8 +541,8 @@ export default function ProjectsManagement() {
                       <MenuItem key={stat} value={stat}>{stat}</MenuItem>
                     ))}
                   </TextField>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
               <TextField
                 fullWidth
                 label="Lien (URL)"
@@ -573,8 +572,8 @@ export default function ProjectsManagement() {
                 value={formData.technologies}
                 onChange={(e) => setFormData({ ...formData, technologies: e.target.value })}
               />
-            </Grid>
-            <Grid item xs={12} md={5}>
+            </Box>
+            <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 41.666%' } }}>
               <Box sx={{ textAlign: 'center' }}>
                 <Paper
                   variant="outlined"
@@ -624,25 +623,25 @@ export default function ProjectsManagement() {
                   </Button>
                 </label>
               </Box>
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label="Description"
-                multiline
-                rows={4}
-                required
-                value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                sx={{
-                  '& .MuiOutlinedInput-root': {
-                    borderRadius: 2,
-                    bgcolor: 'white',
-                  }
-                }}
-              />
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
+          <Box sx={{ mt: 3 }}>
+            <TextField
+              fullWidth
+              label="Description"
+              multiline
+              rows={4}
+              required
+              value={formData.description}
+              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2,
+                  bgcolor: 'white',
+                }
+              }}
+            />
+          </Box>
         </DialogContent>
         <DialogActions sx={{ px: 3, py: 2 }}>
           <Button onClick={handleCloseDialog} sx={{ textTransform: 'none', fontWeight: 600 }}>

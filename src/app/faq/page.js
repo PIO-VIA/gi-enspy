@@ -13,7 +13,6 @@ import {
   Chip,
   Button,
   Paper,
-  Grid,
   Divider,
   useTheme
 } from '@mui/material';
@@ -35,8 +34,8 @@ import HeroSection from '@/components/HeroSection';
 // Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 60 },
-  visible: { 
-    opacity: 1, 
+  visible: {
+    opacity: 1,
     y: 0,
     transition: {
       duration: 0.6,
@@ -186,15 +185,15 @@ export default function FAQPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [expandedCategory, setExpandedCategory] = useState(null);
   const [expandedQuestion, setExpandedQuestion] = useState(null);
-  
+
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
   };
-  
+
   const handleCategoryChange = (category) => {
     setExpandedCategory(expandedCategory === category ? null : category);
   };
-  
+
   const handleQuestionChange = (questionId) => {
     setExpandedQuestion(expandedQuestion === questionId ? null : questionId);
   };
@@ -204,18 +203,18 @@ export default function FAQPage() {
     if (!searchTerm) {
       return faqData;
     }
-    
+
     const searchTermLower = searchTerm.toLowerCase();
-    
+
     return faqData.map(category => ({
       ...category,
-      questions: category.questions.filter(q => 
-        q.question.toLowerCase().includes(searchTermLower) || 
+      questions: category.questions.filter(q =>
+        q.question.toLowerCase().includes(searchTermLower) ||
         q.answer.toLowerCase().includes(searchTermLower)
       )
     })).filter(category => category.questions.length > 0);
   };
-  
+
   const filteredQuestions = getFilteredQuestions();
 
   return (
@@ -252,9 +251,9 @@ export default function FAQPage() {
 
       {/* Catégories en chips */}
       <Container maxWidth="md" sx={{ mb: 6 }}>
-        <Box 
-          sx={{ 
-            display: 'flex', 
+        <Box
+          sx={{
+            display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
             gap: 1.5
@@ -268,8 +267,8 @@ export default function FAQPage() {
               color={expandedCategory === category.category ? "primary" : "default"}
               variant={expandedCategory === category.category ? "filled" : "outlined"}
               onClick={() => handleCategoryChange(category.category)}
-              sx={{ 
-                px: 1, 
+              sx={{
+                px: 1,
                 py: 2.5,
                 '& .MuiChip-label': {
                   fontWeight: 600
@@ -306,7 +305,7 @@ export default function FAQPage() {
           {filteredQuestions.map((category, categoryIndex) => (
             <Box
               key={categoryIndex}
-              sx={{ 
+              sx={{
                 mb: 6,
                 display: category.questions.length === 0 ? 'none' : 'block',
                 ...(expandedCategory && expandedCategory !== category.category ? { display: 'none' } : {})
@@ -326,10 +325,10 @@ export default function FAQPage() {
                 {category.icon}
                 {category.category}
               </Typography>
-              
+
               {category.questions.map((q, questionIndex) => {
                 const questionId = `${categoryIndex}-${questionIndex}`;
-                
+
                 return (
                   <Accordion
                     key={questionId}
@@ -358,7 +357,7 @@ export default function FAQPage() {
                   >
                     <AccordionSummary
                       expandIcon={<ExpandMore />}
-                      sx={{ 
+                      sx={{
                         padding: 2,
                         '& .MuiAccordionSummary-content': {
                           margin: 0
@@ -402,9 +401,9 @@ export default function FAQPage() {
               Nous sommes là pour vous aider. N'hésitez pas à nous contacter directement et nous vous
               répondrons dans les plus brefs délais.
             </Typography>
-            
-            <Grid container spacing={4} justifyContent="center">
-              <Grid item xs={12} sm={6} md={4}>
+
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'center' }}>
+              <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }}>
                 <Box
                   sx={{
                     display: 'flex',
@@ -430,9 +429,9 @@ export default function FAQPage() {
                     Formulaire de contact
                   </Button>
                 </Box>
-              </Grid>
-              
-              <Grid item xs={12} sm={6} md={4}>
+              </Box>
+
+              <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' } }}>
                 <Box
                   sx={{
                     display: 'flex',
@@ -458,8 +457,8 @@ export default function FAQPage() {
                     Voir les ressources
                   </Button>
                 </Box>
-              </Grid>
-            </Grid>
+              </Box>
+            </Box>
           </Paper>
         </Container>
       </Box>

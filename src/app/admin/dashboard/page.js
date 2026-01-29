@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from 'react';
 import {
     Box,
-    Grid,
     Paper,
     Typography,
     Card,
@@ -205,8 +204,8 @@ export default function DashboardPage() {
             </Box>
 
             {/* Statistics */}
-            <Grid container spacing={3} sx={{ mb: 4 }}>
-                <Grid item xs={12} sm={6} md={3}>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 3, mb: 4 }}>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)', md: '1 1 calc(25% - 18px)' } }}>
                     <StatCard
                         title="Projets"
                         value={stats.projects}
@@ -215,8 +214,8 @@ export default function DashboardPage() {
                         trend="+12%"
                         loading={loading}
                     />
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
+                </Box>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)', md: '1 1 calc(25% - 18px)' } }}>
                     <StatCard
                         title="Formations"
                         value={stats.trainings}
@@ -225,8 +224,8 @@ export default function DashboardPage() {
                         trend="+8%"
                         loading={loading}
                     />
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
+                </Box>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)', md: '1 1 calc(25% - 18px)' } }}>
                     <StatCard
                         title="Événements"
                         value={stats.events}
@@ -235,8 +234,8 @@ export default function DashboardPage() {
                         trend="+5%"
                         loading={loading}
                     />
-                </Grid>
-                <Grid item xs={12} sm={6} md={3}>
+                </Box>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 12px)', md: '1 1 calc(25% - 18px)' } }}>
                     <StatCard
                         title="Membres actifs"
                         value={stats.members}
@@ -245,8 +244,8 @@ export default function DashboardPage() {
                         trend="+15%"
                         loading={loading}
                     />
-                </Grid>
-            </Grid>
+                </Box>
+            </Box>
 
             {/* Quick Actions */}
             <Box sx={{ mb: 4 }}>
@@ -254,8 +253,8 @@ export default function DashboardPage() {
                     <CalendarMonth sx={{ fontSize: 28 }} />
                     Actions rapides
                 </Typography>
-                <Grid container spacing={2}>
-                    <Grid item xs={12} sm={6} md={3}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 8px)', md: '1 1 calc(25% - 12px)' } }}>
                         <QuickActionCard
                             title="Nouveau projet"
                             description="Ajouter un projet du club"
@@ -263,8 +262,8 @@ export default function DashboardPage() {
                             color="primary"
                             onClick={() => router.push('/admin/projects')}
                         />
-                    </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
+                    </Box>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 8px)', md: '1 1 calc(25% - 12px)' } }}>
                         <QuickActionCard
                             title="Nouvelle formation"
                             description="Créer une session de formation"
@@ -272,8 +271,8 @@ export default function DashboardPage() {
                             color="secondary"
                             onClick={() => router.push('/admin/trainings')}
                         />
-                    </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
+                    </Box>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 8px)', md: '1 1 calc(25% - 12px)' } }}>
                         <QuickActionCard
                             title="Nouvel événement"
                             description="Organiser un hackathon, workshop..."
@@ -281,8 +280,8 @@ export default function DashboardPage() {
                             color="info"
                             onClick={() => router.push('/admin/events')}
                         />
-                    </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
+                    </Box>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 8px)', md: '1 1 calc(25% - 12px)' } }}>
                         <QuickActionCard
                             title="Gérer le bureau"
                             description="Mandats et membres du bureau"
@@ -290,8 +289,8 @@ export default function DashboardPage() {
                             color="success"
                             onClick={() => router.push('/admin/bureau')}
                         />
-                    </Grid>
-                </Grid>
+                    </Box>
+                </Box>
             </Box>
 
             {/* Recent Activity placeholder */}

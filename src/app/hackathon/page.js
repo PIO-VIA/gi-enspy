@@ -5,7 +5,6 @@ import {
   Box,
   Container,
   Typography,
-  Grid,
   Button,
   Link as MuiLink,
   useScrollTrigger,
@@ -489,8 +488,8 @@ export default function HackathonPage() {
             />
 
             <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, pt: { xs: 12, md: 0 } }}>
-              <Grid container spacing={4} alignItems="center" justifyContent="space-between">
-                <Grid item xs={12} md={7}>
+              <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={4} alignItems="center" justifyContent="space-between">
+                <Box xs={12} md={7}>
                   <motion.div
                     initial="hidden"
                     animate="visible"
@@ -627,9 +626,9 @@ export default function HackathonPage() {
                       </Box>
                     </Box>
                   </motion.div>
-                </Grid>
+                </Box>
 
-                <Grid item xs={12} md={5} sx={{ display: { xs: 'none', md: 'block' } }}>
+                <Box xs={12} md={5} sx={{ display: { xs: 'none', md: 'block' } }}>
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -646,8 +645,8 @@ export default function HackathonPage() {
                       }}
                     />
                   </motion.div>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
 
               <Box
                 sx={{
@@ -725,8 +724,8 @@ export default function HackathonPage() {
             sx={{ py: 10, bgcolor: 'background.default' }}
           >
             <Container maxWidth="lg">
-              <Grid container spacing={6} alignItems="center">
-                <Grid item xs={12} md={6}>
+              <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={6} alignItems="center">
+                <Box xs={12} md={6}>
                   <Typography
                     variant="h6"
                     component="p"
@@ -769,9 +768,9 @@ export default function HackathonPage() {
                       </ListItem>
                     ))}
                   </List>
-                </Grid>
+                </Box>
 
-                <Grid item xs={12} md={6}>
+                <Box xs={12} md={6}>
                   <Box
                     component="img"
                     src="/WhatsApp Image 2025-04-06 at 12.21.45.jpeg"
@@ -783,8 +782,8 @@ export default function HackathonPage() {
                       boxShadow: '0 20px 40px rgba(0, 0, 0, 0.1)',
                     }}
                   />
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
             </Container>
           </Box>
 
@@ -822,7 +821,7 @@ export default function HackathonPage() {
                 </Typography>
               </Box>
 
-              <Grid container spacing={3}>
+              <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={3}>
                 {[
                   {
                     icon: <Code fontSize="large" color="primary" />,
@@ -855,7 +854,7 @@ export default function HackathonPage() {
                     description: "Développez des solutions à des problèmes réels qui peuvent avoir un impact positif sur la société."
                   }
                 ].map((item, index) => (
-                  <Grid item xs={12} sm={6} md={4} key={index}>
+                  <Box xs={12} sm={6} md={4} key={index}>
                     <motion.div
                       custom={index}
                       variants={itemVariants}
@@ -886,9 +885,9 @@ export default function HackathonPage() {
                         </Typography>
                       </Paper>
                     </motion.div>
-                  </Grid>
+                  </Box>
                 ))}
-              </Grid>
+              </Box>
             </Container>
           </Box>
 
@@ -1069,9 +1068,9 @@ export default function HackathonPage() {
                   >
                     {tabValue % 3 === index && (
                       <Box>
-                        <Grid container spacing={2}>
+                        <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={2}>
                           {day.events.map((event, eventIndex) => (
-                            <Grid item xs={12} key={eventIndex}>
+                            <Box xs={12} key={eventIndex}>
                               <Paper
                                 elevation={1}
                                 sx={{
@@ -1099,9 +1098,9 @@ export default function HackathonPage() {
                                   {event.title}
                                 </Typography>
                               </Paper>
-                            </Grid>
+                            </Box>
                           ))}
-                        </Grid>
+                        </Box>
                       </Box>
                     )}
                   </Box>
@@ -1141,9 +1140,9 @@ export default function HackathonPage() {
             </Typography>
           </Box>
 
-          <Grid container spacing={4}>
+          <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={4}>
             {hackathonData.themes.map((theme, index) => (
-              <Grid item xs={12} sm={6} md={3} key={index}>
+              <Box xs={12} sm={6} md={3} key={index}>
                 <motion.div
                   custom={index}
                   variants={itemVariants}
@@ -1191,9 +1190,9 @@ export default function HackathonPage() {
                     </Typography>
                   </Paper>
                 </motion.div>
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box> */}
 
@@ -1228,9 +1227,9 @@ export default function HackathonPage() {
             </Typography>
           </Box>
 
-          <Grid container spacing={4} justifyContent="center">
+          <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={4} justifyContent="center">
             {hackathonData.jury.map((member, index) => (
-              <Grid item xs={12} sm={6} md={3} key={index}>
+              <Box xs={12} sm={6} md={3} key={index}>
                 <motion.div
                   custom={index}
                   variants={itemVariants}
@@ -1271,9 +1270,9 @@ export default function HackathonPage() {
                     </Typography>
                   </Paper>
                 </motion.div>
-              </Grid>
+              </Box>
             ))}
-          </Grid>
+          </Box>
         </Container>
       </Box> */}
 
@@ -1307,9 +1306,9 @@ export default function HackathonPage() {
                 </Typography>
               </Box>
 
-              <Grid container spacing={4} justifyContent="center">
+              <Box sx={{ display: "flex", flexWrap: "wrap" }} spacing={4} justifyContent="center">
                 {hackathonData.prizes.map((prize, index) => (
-                  <Grid item xs={12} sm={6} md={4} key={index}>
+                  <Box xs={12} sm={6} md={4} key={index}>
                     <motion.div
                       custom={index}
                       variants={itemVariants}
@@ -1375,9 +1374,9 @@ export default function HackathonPage() {
                         </Box>
                       </Paper>
                     </motion.div>
-                  </Grid>
+                  </Box>
                 ))}
-              </Grid>
+              </Box>
             </Container>
           </Box>
 

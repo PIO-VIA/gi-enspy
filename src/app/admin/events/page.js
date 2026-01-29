@@ -22,7 +22,6 @@ import {
     CircularProgress,
     Alert,
     Avatar,
-    Grid,
     InputAdornment,
     alpha,
     useTheme,
@@ -363,8 +362,8 @@ export default function EventsManagement() {
                     {editEvent ? 'Modifier l\'événement' : 'Créer un nouvel événement'}
                 </DialogTitle>
                 <DialogContent dividers sx={{ bgcolor: alpha(theme.palette.info.main, 0.01) }}>
-                    <Grid container spacing={3}>
-                        <Grid item xs={12} md={7}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 3 }}>
+                        <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 58.333%' } }}>
                             <TextField
                                 fullWidth
                                 label="Titre de l'événement"
@@ -374,8 +373,8 @@ export default function EventsManagement() {
                                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                                 sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                             />
-                            <Grid container spacing={2} sx={{ mt: 1 }}>
-                                <Grid item xs={6}>
+                            <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
+                                <Box sx={{ flex: '1 1 50%' }}>
                                     <TextField
                                         fullWidth
                                         label="Date de début"
@@ -386,8 +385,8 @@ export default function EventsManagement() {
                                         onChange={(e) => setFormData({ ...formData, start_date: e.target.value })}
                                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                                     />
-                                </Grid>
-                                <Grid item xs={6}>
+                                </Box>
+                                <Box sx={{ flex: '1 1 50%' }}>
                                     <TextField
                                         fullWidth
                                         label="Date de fin"
@@ -397,8 +396,8 @@ export default function EventsManagement() {
                                         onChange={(e) => setFormData({ ...formData, end_date: e.target.value })}
                                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                                     />
-                                </Grid>
-                            </Grid>
+                                </Box>
+                            </Box>
                             <TextField
                                 fullWidth
                                 label="Lieu"
@@ -408,8 +407,8 @@ export default function EventsManagement() {
                                 value={formData.location}
                                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                             />
-                            <Grid container spacing={2} sx={{ mt: 1 }}>
-                                <Grid item xs={6}>
+                            <Box sx={{ display: 'flex', gap: 2, mt: 1 }}>
+                                <Box sx={{ flex: '1 1 50%' }}>
                                     <TextField
                                         select
                                         fullWidth
@@ -422,8 +421,8 @@ export default function EventsManagement() {
                                             <MenuItem key={type} value={type}>{type}</MenuItem>
                                         ))}
                                     </TextField>
-                                </Grid>
-                                <Grid item xs={6}>
+                                </Box>
+                                <Box sx={{ flex: '1 1 50%' }}>
                                     <TextField
                                         fullWidth
                                         label="Lien d'inscription"
@@ -431,10 +430,10 @@ export default function EventsManagement() {
                                         onChange={(e) => setFormData({ ...formData, registration_link: e.target.value })}
                                         sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
                                     />
-                                </Grid>
-                            </Grid>
-                        </Grid>
-                        <Grid item xs={12} md={5}>
+                                </Box>
+                            </Box>
+                        </Box>
+                        <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 41.666%' } }}>
                             <Box sx={{ textAlign: 'center' }}>
                                 <Paper
                                     variant="outlined"
@@ -479,20 +478,20 @@ export default function EventsManagement() {
                                     </Button>
                                 </label>
                             </Box>
-                        </Grid>
-                        <Grid item xs={12}>
-                            <TextField
-                                fullWidth
-                                label="Description"
-                                multiline
-                                rows={4}
-                                required
-                                value={formData.description}
-                                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
-                            />
-                        </Grid>
-                    </Grid>
+                        </Box>
+                    </Box>
+                    <Box sx={{ mt: 3 }}>
+                        <TextField
+                            fullWidth
+                            label="Description"
+                            multiline
+                            rows={4}
+                            required
+                            value={formData.description}
+                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                            sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2, bgcolor: 'white' } }}
+                        />
+                    </Box>
                 </DialogContent>
                 <DialogActions sx={{ px: 3, py: 2 }}>
                     <Button onClick={handleCloseDialog} sx={{ textTransform: 'none', fontWeight: 600 }}>Annuler</Button>
