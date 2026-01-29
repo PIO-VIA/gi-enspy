@@ -686,9 +686,9 @@ export default function AboutPage() {
             viewport={{ once: true, margin: "-100px" }}
             sx={{ mb: 8 }}
           >
-            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 4, flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: { xs: 2, md: 3 }, flexWrap: 'wrap', justifyContent: 'flex-start' }}>
               {currentTeamData.members.map((member, index) => (
-                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(25% - 24px)', lg: '1 1 calc(25% - 24px)' }, display: 'flex' }} key={index}>
+                <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '0 0 calc(25% - 18px)', lg: '0 0 calc(25% - 18px)' }, display: 'flex' }} key={index}>
                   <MotionCard
                     variants={memberVariants}
                     sx={{

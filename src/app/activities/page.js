@@ -301,9 +301,9 @@ export default function ActivitiesPage() {
                 </Box>
 
                 {/* Liste des projets */}
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-start' }}>
                   {filteredProjects.map((project, index) => (
-                    <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' }, display: 'flex' }} key={project.id}>
+                    <Box sx={{ flex: { xs: '1 1 100%', sm: '0 0 calc(50% - 16px)', md: '0 0 calc(33.33% - 27px)' }, display: 'flex' }} key={project.id}>
                       <motion.div
                         custom={index}
                         variants={cardVariants}
@@ -480,11 +480,11 @@ export default function ActivitiesPage() {
                   Formations à venir
                 </Typography>
 
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 6 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 6, justifyContent: 'flex-start' }}>
                   {trainingsData
                     .filter(training => training.upcoming)
                     .map((training, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' }, display: 'flex' }} key={training.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 calc(50% - 16px)' }, display: 'flex' }} key={training.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -583,11 +583,11 @@ export default function ActivitiesPage() {
                   Formations continues
                 </Typography>
 
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-start' }}>
                   {trainingsData
                     .filter(training => !training.upcoming)
                     .map((training, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' }, display: 'flex' }} key={training.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '0 0 calc(50% - 16px)', md: '0 0 calc(33.33% - 27px)' }, display: 'flex' }} key={training.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -740,11 +740,11 @@ export default function ActivitiesPage() {
                   Événements à venir
                 </Typography>
 
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 6 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 6, justifyContent: 'flex-start' }}>
                   {eventsData
                     .filter(event => event.upcoming)
                     .map((event, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 calc(50% - 16px)' }, display: 'flex' }} key={event.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', md: '0 0 calc(50% - 16px)' }, display: 'flex' }} key={event.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}
@@ -846,11 +846,11 @@ export default function ActivitiesPage() {
                   Événements passés
                 </Typography>
 
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, justifyContent: 'flex-start' }}>
                   {eventsData
                     .filter(event => !event.upcoming)
                     .map((event, index) => (
-                      <Box sx={{ flex: { xs: '1 1 100%', sm: '1 1 calc(50% - 16px)', md: '1 1 calc(33.33% - 22px)' }, display: 'flex' }} key={event.id}>
+                      <Box sx={{ flex: { xs: '1 1 100%', sm: '0 0 calc(50% - 16px)', md: '0 0 calc(33.33% - 27px)' }, display: 'flex' }} key={event.id}>
                         <motion.div
                           custom={index}
                           variants={cardVariants}

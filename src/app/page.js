@@ -561,7 +561,7 @@ export default function HomePage() {
             sx={{
               display: 'flex',
               flexDirection: { xs: 'column', md: 'row' },
-              gap: 4,
+              gap: { xs: 2, md: 3 },
               flexWrap: 'wrap'
             }}
           >
