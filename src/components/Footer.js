@@ -194,13 +194,28 @@ export default function Footer() {
                   <Link key={link.title} href={link.path} passHref>
                     <Box
                       sx={{
-                        underline: 'none',
                         color: 'text.secondary',
                         fontSize: '0.9rem',
-                        transition: 'color 0.2s ease-in-out',
+                        transition: 'all 0.3s ease-in-out',
                         cursor: 'pointer',
+                        position: 'relative',
+                        display: 'inline-flex',
+                        width: 'fit-content',
+                        '&:after': {
+                          content: '""',
+                          position: 'absolute',
+                          width: '0%',
+                          height: '2px',
+                          bottom: '-4px',
+                          left: '0',
+                          backgroundColor: 'primary.main',
+                          transition: 'width 0.3s ease-in-out',
+                        },
                         '&:hover': {
                           color: 'primary.main',
+                          '&:after': {
+                            width: '100%',
+                          }
                         }
                       }}
                     >
@@ -220,13 +235,28 @@ export default function Footer() {
                   <Link key={link.title} href={link.path} passHref>
                     <Box
                       sx={{
-                        underline: 'none',
                         color: 'text.secondary',
                         fontSize: '0.9rem',
-                        transition: 'color 0.2s ease-in-out',
+                        transition: 'all 0.3s ease-in-out',
                         cursor: 'pointer',
+                        position: 'relative',
+                        display: 'inline-flex',
+                        width: 'fit-content',
+                        '&:after': {
+                          content: '""',
+                          position: 'absolute',
+                          width: '0%',
+                          height: '2px',
+                          bottom: '-4px',
+                          left: '0',
+                          backgroundColor: 'primary.main',
+                          transition: 'width 0.3s ease-in-out',
+                        },
                         '&:hover': {
                           color: 'primary.main',
+                          '&:after': {
+                            width: '100%',
+                          }
                         }
                       }}
                     >
@@ -316,7 +346,25 @@ export default function Footer() {
                 sx={{
                   color: 'text.secondary',
                   fontSize: '0.85rem',
-                  '&:hover': { color: 'primary.main' },
+                  transition: 'all 0.3s ease-in-out',
+                  cursor: 'pointer',
+                  position: 'relative',
+                  '&:after': {
+                    content: '""',
+                    position: 'absolute',
+                    width: '0%',
+                    height: '1px',
+                    bottom: '-2px',
+                    left: '0',
+                    backgroundColor: 'primary.main',
+                    transition: 'width 0.3s ease-in-out',
+                  },
+                  '&:hover': {
+                    color: 'primary.main',
+                    '&:after': {
+                      width: '100%',
+                    }
+                  }
                 }}
               >
                 Confidentialité
@@ -327,7 +375,25 @@ export default function Footer() {
                 sx={{
                   color: 'text.secondary',
                   fontSize: '0.85rem',
-                  '&:hover': { color: 'primary.main' },
+                  transition: 'all 0.3s ease-in-out',
+                  cursor: 'pointer',
+                  position: 'relative',
+                  '&:after': {
+                    content: '""',
+                    position: 'absolute',
+                    width: '0%',
+                    height: '1px',
+                    bottom: '-2px',
+                    left: '0',
+                    backgroundColor: 'primary.main',
+                    transition: 'width 0.3s ease-in-out',
+                  },
+                  '&:hover': {
+                    color: 'primary.main',
+                    '&:after': {
+                      width: '100%',
+                    }
+                  }
                 }}
               >
                 Conditions d'utilisation
